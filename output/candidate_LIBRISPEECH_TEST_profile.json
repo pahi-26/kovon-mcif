@@ -1,0 +1,127 @@
+{
+  "candidate_id": "LIBRISPEECH_TEST",
+  "analysis_metadata": {
+    "timestamp": "2026-05-26T11:52:48.380692Z",
+    "pipeline_version": "0.1.0",
+    "duration_seconds": 8.82
+  },
+  "static_profile": {
+    "declared_skills": [
+      {
+        "skill_name": "Python",
+        "ontology_uri": "https://competency.esco.ec.europa.eu/skill/python",
+        "years_of_experience": 2.5
+      },
+      {
+        "skill_name": "Molecular Dynamics",
+        "ontology_uri": "https://kovon.ai/ontology/molecular-dynamics",
+        "years_of_experience": 1.5
+      },
+      {
+        "skill_name": "High Performance Computing",
+        "ontology_uri": "https://kovon.ai/ontology/hpc",
+        "years_of_experience": 2.0
+      }
+    ],
+    "career_topology": {
+      "total_tenure_months": 223,
+      "number_of_roles": 5,
+      "mean_role_duration_months": 44.6,
+      "role_transitions": [
+        {
+          "from_title": "Role Node 1",
+          "to_title": "Role Node 2",
+          "duration_months": 52
+        },
+        {
+          "from_title": "Role Node 2",
+          "to_title": "Role Node 3",
+          "duration_months": 1
+        },
+        {
+          "from_title": "Role Node 3",
+          "to_title": "Role Node 4",
+          "duration_months": 1
+        },
+        {
+          "from_title": "Role Node 4",
+          "to_title": "Role Node 5",
+          "duration_months": 1
+        }
+      ]
+    },
+    "accomplishment_metric_density": 0.0567
+  },
+  "communicative_descriptors": {
+    "verbal_pacing": {
+      "mean_words_per_minute": 156.0,
+      "pacing_variance": 84.29,
+      "articulation_rate": 156.0
+    },
+    "vocal_dynamics": {
+      "f0_std_dev_hz": 12.84,
+      "pause_frequency_per_minute": 24.26,
+      "unfilled_pause_ratio": 0.2487
+    },
+    "kinesic_dynamics": {
+      "postural_shifts": 1,
+      "gesture_energy_index": 0.0184,
+      "gaze_stability_ratio": 0.942
+    }
+  },
+  "semantic_profiles": [
+    {
+      "topic": "Computational Materials Physics",
+      "duration_spent": 5.04,
+      "technical_density_index": 0.0,
+      "structural_coherence_score": 0.85,
+      "key_articulated_concepts": [
+        "Technical overview"
+      ]
+    },
+    {
+      "topic": "HPC Workflow Orchestration",
+      "duration_spent": 4.14,
+      "technical_density_index": 0.0,
+      "structural_coherence_score": 0.9,
+      "key_articulated_concepts": [
+        "Technical overview"
+      ]
+    },
+    {
+      "topic": "Reactive Molecular Dynamics",
+      "duration_spent": 5.38,
+      "technical_density_index": 0.0,
+      "structural_coherence_score": 0.95,
+      "key_articulated_concepts": [
+        "Technical overview"
+      ]
+    }
+  ],
+  "static_dynamic_correlation": {
+    "credential_articulation_alignment": [
+      {
+        "skill_name": "Python",
+        "dynamic_articulation_confidence": 0.0,
+        "semantic_density_score": 0.0
+      },
+      {
+        "skill_name": "Molecular Dynamics",
+        "dynamic_articulation_confidence": 0.0,
+        "semantic_density_score": 0.0
+      },
+      {
+        "skill_name": "High Performance Computing",
+        "dynamic_articulation_confidence": 0.0,
+        "semantic_density_score": 0.0
+      }
+    ],
+    "cognitive_load_anomalies_detected": 1
+  },
+  "behavioral_context": {
+    "adaptability_markers": [
+      "Chronological overview of scientific career"
+    ],
+    "structural_narrative_style": "Linear_Chronological"
+  }
+}

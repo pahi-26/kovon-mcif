@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MCIF Presentation: Multiscale Candidate Intelligence</title>
+    
+    <!-- Modern Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- MathJax for rendering materials science formula notations -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <style>
+        /* =========================================================================
+           1. Core Presentation Theme (Vanilla CSS)
+           ========================================================================= */
+        :root {
+            --bg-base: #0a0a0f;
+            --bg-surface: rgba(20, 20, 30, 0.6);
+            --border-glass: rgba(255, 255, 255, 0.08);
+            --color-primary: #89b4fa;
+            --color-success: #a6e3a1;
+            --color-warning: #f9e2af;
+            --color-danger: #f38ba8;
+            --color-text: #cdd6f4;
+            --color-text-muted: #7f849c;
+            
+            --font-title: 'Outfit', sans-serif;
+            --font-body: 'Inter', sans-serif;
+            
+            --transition-slide: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-base);
+            color: var(--color-text);
+            font-family: var(--font-body);
+            overflow: hidden;
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(137, 180, 250, 0.04) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(166, 227, 161, 0.02) 0%, transparent 40%);
+        }
+
+        /* =========================================================================
+           2. Slide Container & Navigation Engine
+           ========================================================================= */
+        .presentation-wrapper {
+            flex-grow: 1;
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .slide {
+            position: absolute;
+            width: 85%;
+            max-width: 1100px;
+            height: 75%;
+            max-height: 650px;
+            opacity: 0;
+            transform: scale(0.95) translateX(100px);
+            pointer-events: none;
+            transition: var(--transition-slide);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 2.5rem;
+            background: var(--bg-surface);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--border-glass);
+            border-radius: 20px;
+        }
+
+        .slide.active {
+            opacity: 1;
+            transform: scale(1) translateX(0);
+            pointer-events: auto;
+            z-index: 10;
+        }
+
+        .slide.past {
+            opacity: 0;
+            transform: scale(0.95) translateX(-100px);
+            pointer-events: none;
+        }
+
+        /* Header / Footer Presentation HUD */
+        .presentation-hud {
+            padding: 1.5rem 3rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            color: var(--color-text-muted);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        .footer-hud {
+            padding: 1.5rem 3rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            color: var(--color-text-muted);
+            border-top: 1px solid rgba(255, 255, 255, 0.03);
+            z-index: 100;
+        }
+
+        /* Controls */
+        .controls {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .control-btn {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border-glass);
+            color: var(--color-text);
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: var(--transition-slide);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 500;
+        }
+
+        .control-btn:hover {
+            background: rgba(137, 180, 250, 0.1);
+            border-color: rgba(137, 180, 250, 0.3);
+            color: var(--color-primary);
+        }
+
+        .progressbar {
+            width: 150px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--color-primary);
+            width: 14%;
+            transition: var(--transition-slide);
+        }
+
+        /* =========================================================================
+           3. Slide Typography & Components
+           ========================================================================= */
+        .slide-title {
+            font-family: var(--font-title);
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .slide-title i {
+            color: var(--color-primary);
+        }
+
+        .slide-subtitle {
+            font-size: 1.15rem;
+            color: var(--color-primary);
+            font-weight: 500;
+            margin-top: -1rem;
+            margin-bottom: 2rem;
+        }
+
+        .slide-content {
+            font-size: 1.05rem;
+            color: var(--color-text-muted);
+            line-height: 1.6;
+        }
+
+        /* Clean Visual Cards */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .visual-card {
+            background: rgba(255, 255, 255, 0.015);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: var(--transition-slide);
+        }
+
+        .visual-card:hover {
+            border-color: rgba(137, 180, 250, 0.15);
+            background: rgba(137, 180, 250, 0.01);
+            transform: translateY(-4px);
+        }
+
+        .card-icon {
+            color: var(--color-primary);
+            margin-bottom: 1rem;
+        }
+
+        .card-title {
+            font-family: var(--font-title);
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #ffffff;
+            margin-bottom: 0.5rem;
+        }
+
+        .card-desc {
+            font-size: 0.9rem;
+            color: var(--color-text-muted);
+        }
+
+        /* Highlight box */
+        .highlight-box {
+            background: rgba(166, 227, 161, 0.03);
+            border: 1px solid rgba(166, 227, 161, 0.15);
+            border-radius: 12px;
+            padding: 1.25rem;
+            margin-top: 1.5rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .highlight-box i {
+            color: var(--color-success);
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .highlight-text h4 {
+            color: #ffffff;
+            font-size: 1rem;
+            margin-bottom: 0.25rem;
+            font-weight: 600;
+        }
+
+        .highlight-text p {
+            font-size: 0.9rem;
+            color: var(--color-text-muted);
+        }
+
+        /* Architecture Visual Map */
+        .architecture-flow {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 1.5rem;
+            background: rgba(255, 255, 255, 0.01);
+            border-radius: 12px;
+            padding: 2rem 1.5rem;
+            border: 1px dashed var(--border-glass);
+        }
+
+        .flow-node {
+            text-align: center;
+            width: 180px;
+        }
+
+        .flow-node-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            background: rgba(137, 180, 250, 0.1);
+            border: 1px solid rgba(137, 180, 250, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-primary);
+            margin: 0 auto 0.75rem auto;
+            transition: var(--transition-slide);
+        }
+
+        .flow-node:hover .flow-node-icon {
+            background: var(--color-primary);
+            color: var(--bg-base);
+            box-shadow: 0 0 15px rgba(137, 180, 250, 0.4);
+        }
+
+        .flow-node-title {
+            color: #ffffff;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .flow-arrow {
+            color: var(--border-glass);
+            animation: moveArrow 2s infinite linear;
+        }
+
+        @keyframes moveArrow {
+            0% { transform: translateX(-5px); opacity: 0.3; }
+            50% { transform: translateX(5px); opacity: 1; }
+            100% { transform: translateX(-5px); opacity: 0.3; }
+        }
+
+        /* =========================================================================
+           4. Multiscale Potential Energy Surface (PES) Presentation Styles
+           ========================================================================= */
+        .pres-landscape-container {
+            display: grid;
+            grid-template-columns: 1.1fr 1fr;
+            gap: 2rem;
+            align-items: center;
+            height: 100%;
+        }
+
+        .pres-3d-box {
+            width: 100%;
+            height: 340px;
+            background: rgba(255,255,255,0.01);
+            border: 1px dashed rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pres-scene {
+            position: relative;
+            width: 240px;
+            height: 240px;
+            transform: rotateX(60deg) rotateZ(-45deg);
+            transform-style: preserve-3d;
+            transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .pres-scene:hover {
+            transform: rotateX(55deg) rotateZ(-40deg);
+        }
+
+        .pres-layer {
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            left: 20px;
+            top: 20px;
+            transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.4s ease, filter 0.4s ease;
+            transform-style: preserve-3d;
+            cursor: pointer;
+        }
+
+        .pres-layer-svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+            filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.4));
+        }
+
+        /* Presentation Heights */
+        .pres-layer-cv { transform: translateZ(0px); z-index: 10; }
+        .pres-layer-audio { transform: translateZ(65px); z-index: 20; }
+        .pres-layer-video { transform: translateZ(130px); z-index: 30; }
+
+        .pres-scene.explode-mode .pres-layer-cv { transform: translateZ(-25px); }
+        .pres-scene.explode-mode .pres-layer-audio { transform: translateZ(65px); }
+        .pres-scene.explode-mode .pres-layer-video { transform: translateZ(155px); }
+
+        .pres-scene.isolate-mode .pres-layer {
+            opacity: 0.15;
+            filter: grayscale(0.8) blur(0.5px);
+        }
+        
+        .pres-scene.isolate-mode .pres-layer.active {
+            opacity: 1 !important;
+            filter: none !important;
+            transform: translateZ(75px) scale(1.05) !important;
+        }
+
+        /* Label Badges */
+        .pres-badge-title {
+            position: absolute;
+            left: -5px;
+            top: -5px;
+            background: rgba(10, 10, 15, 0.95);
+            border: 1px solid var(--border-glass);
+            border-radius: 4px;
+            padding: 0.15rem 0.4rem;
+            font-size: 0.6rem;
+            font-weight: 600;
+            color: #ffffff;
+            transform: rotateZ(45deg) rotateX(-60deg) scale(1);
+            transform-origin: left bottom;
+            white-space: nowrap;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+            pointer-events: none;
+        }
+
+        .pres-layer-cv .pres-badge-title { border-left: 2px solid var(--color-primary); }
+        .pres-layer-audio .pres-badge-title { border-left: 2px solid var(--color-warning); }
+        .pres-layer-video .pres-badge-title { border-left: 2px solid var(--color-success); }
+
+        .pres-details-card {
+            background: rgba(255, 255, 255, 0.015);
+            border: 1px solid var(--border-glass);
+            border-radius: 12px;
+            padding: 1.25rem;
+            min-height: 220px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .pres-details-header {
+            font-family: var(--font-title);
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: #ffffff;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .pres-details-desc {
+            font-size: 0.85rem;
+            color: var(--color-text-muted);
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HUD Header -->
+    <div class="presentation-hud">
+        <div>Kovon Enterprise Pitch | 2026</div>
+        <div>Multiscale Candidate Intelligence Framework</div>
+    </div>
+
+    <!-- MAIN PRESENTATION AREA -->
+    <div class="presentation-wrapper">
+
+        <!-- SLIDE 1: TITLE & THE VISION -->
+        <div class="slide active" id="slide-1">
+            <h1 class="slide-title" style="font-size: 3.2rem; margin-bottom: 0.5rem;">MCIF</h1>
+            <p class="slide-subtitle" style="font-size: 1.5rem; margin-bottom: 1.5rem;">Multiscale Candidate Intelligence Framework</p>
+            <div class="slide-content" style="max-width: 750px;">
+                <p style="font-size: 1.15rem; margin-bottom: 1.5rem;">A privacy-centric, language-independent pipeline designed to evaluate vocational competence and safety compliance.</p>
+                
+                <div class="highlight-box" style="margin-top: 2rem;">
+                    <i data-lucide="shield-check" style="width: 24px; height: 24px;"></i>
+                    <div class="highlight-text">
+                        <h4>PoC Prototype Fully Operational</h4>
+                        <p>End-to-end local execution validated in 50 seconds. Pydantic-compliant schemas successfully compiled and validated.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 2: THE CORE PHILOSOPHY (WHY IT'S THE BEST) -->
+        <div class="slide" id="slide-2">
+            <h2 class="slide-title"><i data-lucide="heart"></i> Why This Approach is Superior</h2>
+            <p class="slide-subtitle">Replacing Pseudoscience with Verifiable Mechanical Literacy</p>
+            
+            <div class="cards-grid">
+                <div class="visual-card">
+                    <i data-lucide="x-circle" class="card-icon" style="color:var(--color-danger);"></i>
+                    <h3 class="card-title">Traditional Black-Box AI</h3>
+                    <p class="card-desc">Tries to map facial micro-expressions to "personality traits" or corporate "fluency," triggering severe gender, racial, and cultural bias.</p>
+                </div>
+                <div class="visual-card">
+                    <i data-lucide="check-circle" class="card-icon" style="color:var(--color-success);"></i>
+                    <h3 class="card-title">Objective MCIF Descriptors</h3>
+                    <p class="card-desc">Measures physical tool literacy, action-verb density, and safety vocabulary rather than syntactic complexity.</p>
+                </div>
+                <div class="visual-card">
+                    <i data-lucide="globe" class="card-icon"></i>
+                    <h3 class="card-title">Linguistic Equality</h3>
+                    <p class="card-desc">Bilingual translation engines support regional code-switching (Hinglish), ensuring manual talent is never locked out due to language gaps.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 3: THE MULTISCALE ARCHITECTURE (PES METAPHOR) -->
+        <div class="slide" id="slide-3">
+            <h2 class="slide-title"><i data-lucide="layers"></i> The Multiscale PES Coupling</h2>
+            <p class="slide-subtitle">Synthesizing Historical Capabilities with Live Action</p>
+            
+            <div class="pres-landscape-container">
+                <div class="pres-3d-box">
+                    <div class="pres-scene" id="pres-isometric-scene">
+                        
+                        <!-- TOP LAYER: VIDEO -->
+                        <div class="pres-layer pres-layer-video" onclick="selectPresPesLayer('video')">
+                            <div class="pres-badge-title">Video: Kinesic Refinement</div>
+                            <svg viewBox="0 0 100 100" class="pres-layer-svg">
+                                <rect x="0" y="0" width="100" height="100" rx="8" fill="none" stroke="var(--color-success)" stroke-width="0.75" />
+                                <circle cx="50" cy="50" r="25" fill="none" stroke="rgba(166, 227, 161, 0.2)" stroke-width="0.5" />
+                                <circle cx="50" cy="50" r="1.5" fill="#ffffff" />
+                                <circle cx="45" cy="45" r="1.2" fill="#ffffff" />
+                                <circle cx="55" cy="45" r="1.2" fill="#ffffff" />
+                                <path d="M 50,40 Q 60,45 50,55 Q 40,45 50,40 Z" fill="none" stroke="var(--color-success)" stroke-width="0.5" />
+                                <line x1="10" y1="50" x2="90" y2="50" stroke="rgba(166, 227, 161, 0.15)" stroke-width="0.5" stroke-dasharray="2,2" />
+                            </svg>
+                        </div>
+                        
+                        <!-- MIDDLE LAYER: AUDIO -->
+                        <div class="pres-layer pres-layer-audio" onclick="selectPresPesLayer('audio')">
+                            <div class="pres-badge-title">Audio: Acoustic Inflection</div>
+                            <svg viewBox="0 0 100 100" class="pres-layer-svg">
+                                <rect x="0" y="0" width="100" height="100" rx="8" fill="none" stroke="var(--color-warning)" stroke-width="0.75" />
+                                <path d="M 15,50 Q 30,20 45,50 T 75,50 T 85,50" fill="none" stroke="var(--color-warning)" stroke-width="1.25" />
+                                <circle cx="34" cy="32" r="1.5" fill="var(--color-warning)" />
+                                <circle cx="62" cy="64" r="1.5" fill="#cba6f7" />
+                            </svg>
+                        </div>
+                        
+                        <!-- BOTTOM LAYER: CV -->
+                        <div class="pres-layer pres-layer-cv" onclick="selectPresPesLayer('cv')">
+                            <div class="pres-badge-title">CV: Ground-State Lattice</div>
+                            <svg viewBox="0 0 100 100" class="pres-layer-svg">
+                                <rect x="0" y="0" width="100" height="100" rx="8" fill="rgba(20, 20, 30, 0.9)" stroke="var(--color-primary)" stroke-width="0.75" />
+                                <path d="M 0,25 L 100,25 M 0,50 L 100,50 M 0,75 L 100,75 M 25,0 L 25,100 M 50,0 L 50,100 M 75,0 L 75,100" fill="none" stroke="rgba(255, 255, 255, 0.05)" stroke-width="0.5" />
+                                <circle cx="50" cy="50" r="30" fill="none" stroke="rgba(137, 180, 250, 0.1)" stroke-width="0.75" />
+                                <circle cx="50" cy="50" r="15" fill="none" stroke="rgba(137, 180, 250, 0.2)" stroke-width="1" />
+                                <circle cx="50" cy="50" r="3" fill="var(--color-primary)" />
+                            </svg>
+                        </div>
+                        
+                    </div>
+                    
+                    <div style="position:absolute; bottom:0.75rem; right:0.75rem; display:flex; gap:0.25rem;">
+                        <button class="stack-btn active" id="btn-pres-isolate" onclick="togglePresStackMode('isolate')" style="font-size:0.65rem; padding:0.2rem 0.5rem;">Isolate</button>
+                        <button class="stack-btn" id="btn-pres-explode" onclick="togglePresStackMode('explode')" style="font-size:0.65rem; padding:0.2rem 0.5rem;">Explode</button>
+                    </div>
+                </div>
+                
+                <div class="pres-details-card">
+                    <div id="pres-details-cv">
+                        <div class="pres-details-header"><i data-lucide="database" style="color:var(--color-primary); width:18px;"></i> CV: Ground-State Lattice \( V_{CV}(\vec{r}) \)</div>
+                        <p class="pres-details-desc">
+                            The macro potential grid defining stable, coarse-grained energy minimum contours. Mapped directly from historical data (career timelines, credential nodes, tenure durations, and structural metric densities).
+                        </p>
+                        <ul style="font-size:0.8rem; padding-left:1.2rem; margin-top:0.5rem; color:var(--color-text-muted);">
+                            <li>Static crystal lattice foundations</li>
+                            <li>Coarse Potential Energy boundaries</li>
+                            <li>Defines baseline professional tenure bounds</li>
+                        </ul>
+                    </div>
+
+                    <div id="pres-details-audio" style="display:none;">
+                        <div class="pres-details-header"><i data-lucide="mic" style="color:var(--color-warning); width:18px;"></i> Audio: Acoustic Inflection \( H_{Audio}(t) \)</div>
+                        <p class="pres-details-desc">
+                            Dynamic verbal inflections acting as thermal perturbations on top of the static lattice. Prosody variance, speaking tempo (WPM), and cognitive structured pauses resolve dynamic transition state pathways.
+                        </p>
+                        <ul style="font-size:0.8rem; padding-left:1.2rem; margin-top:0.5rem; color:var(--color-text-muted);">
+                            <li>Dynamic vibrational energy perturbations</li>
+                            <li>Tracks verbal pacing & prosodic fluctuation</li>
+                            <li>Identifies transitional activation energy barriers</li>
+                        </ul>
+                    </div>
+
+                    <div id="pres-details-video" style="display:none;">
+                        <div class="pres-details-header"><i data-lucide="eye" style="color:var(--color-success); width:18px;"></i> Video: Kinesic Refinement \( \Delta V_{Video}(\vec{r}, t) \)</div>
+                        <p class="pres-details-desc">
+                            High-frequency spatiotemporal landmark meshes (FaceMesh, Gesture Optical Flow) performing ultra-fine local potential well corrections. Verifies absolute focus and direct physical interaction capabilities.
+                        </p>
+                        <ul style="font-size:0.8rem; padding-left:1.2rem; margin-top:0.5rem; color:var(--color-text-muted);">
+                            <li>High-frequency wavefunction corrections</li>
+                            <li>Spatiotemporal landmarks & gesture focus paths</li>
+                            <li>Authenticates claimed skills with micro-kinesics</li>
+                        </ul>
+                    </div>
+
+                    <div style="background:rgba(255,255,255,0.02); padding:0.5rem; border-radius:6px; border:1px solid var(--border-glass); text-align:center; font-size:0.85rem; color:#ffffff; font-weight:600; margin-top:0.75rem;" id="pres-pes-math">
+                        \( H(\vec{r}, t) = V_{CV}(\vec{r}) + \varnothing \)
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 4: THE MODULAR PIPELINE -->
+        <div class="slide" id="slide-4">
+            <h2 class="slide-title"><i data-lucide="cpu"></i> Modular Pipeline Architecture</h2>
+            <p class="slide-subtitle">Decoupled Directed Acyclic Graph (DAG) Process Flow</p>
+            
+            <div class="architecture-flow">
+                <div class="flow-node">
+                    <div class="flow-node-icon"><i data-lucide="video"></i></div>
+                    <div class="flow-node-title">Raw Media Ingest</div>
+                    <div style="font-size:0.75rem; color:var(--color-text-muted);">Video / Audio / CV</div>
+                </div>
+                
+                <i data-lucide="chevrons-right" class="flow-arrow"></i>
+                
+                <div class="flow-node">
+                    <div class="flow-node-icon"><i data-lucide="sliders"></i></div>
+                    <div class="flow-node-title">Feature Extractors</div>
+                    <div style="font-size:0.75rem; color:var(--color-text-muted);">ASR / Prosody / Landmarks</div>
+                </div>
+                
+                <i data-lucide="chevrons-right" class="flow-arrow"></i>
+                
+                <div class="flow-node">
+                    <div class="flow-node-icon"><i data-lucide="clock"></i></div>
+                    <div class="flow-node-title">Temporal Aligner</div>
+                    <div style="font-size:0.75rem; color:var(--color-text-muted);">500ms Sliding Windows</div>
+                </div>
+                
+                <i data-lucide="chevrons-right" class="flow-arrow"></i>
+                
+                <div class="flow-node">
+                    <div class="flow-node-icon"><i data-lucide="file-json"></i></div>
+                    <div class="flow-node-title">Structured COP</div>
+                    <div style="font-size:0.75rem; color:var(--color-text-muted);">Validated JSON-LD Profile</div>
+                </div>
+            </div>
+
+            <div style="display:flex; justify-content:space-between; margin-top:1.5rem; font-size:0.85rem; color:var(--color-text-muted);">
+                <div><strong>ASR:</strong> `faster-whisper` (15x real-time speed)</div>
+                <div><strong>Acoustics:</strong> `librosa` (F0 autocorrelation)</div>
+                <div><strong>Kinesics:</strong> OpenCV + `MediaPipe` (downsampled 15 FPS)</div>
+            </div>
+        </div>
+
+        <!-- SLIDE 5: PRIVACY-BY-DESIGN (COMPETITIVE EDGE) -->
+        <div class="slide" id="slide-5">
+            <h2 class="slide-title"><i data-lucide="eye-off"></i> Privacy-by-Design</h2>
+            <p class="slide-subtitle">Biometrics Protection & Regulatory Compliance</p>
+            
+            <div class="slide-content" style="font-size: 1.1rem;">
+                <p style="margin-bottom: 1.5rem;">Existing industry systems archive raw candidate videos, creating immense legal and GDPR liabilities surrounding biometric data theft.</p>
+                
+                <div class="cards-grid" style="grid-template-columns: 1fr 1.5fr;">
+                    <div class="visual-card" style="border-color: rgba(243, 139, 168, 0.2);">
+                        <h3 class="card-title" style="color:var(--color-danger);"><i data-lucide="trash-2" style="width:16px; display:inline-block; margin-right:4px;"></i> Zero Pixel Storage</h3>
+                        <p class="card-desc">The video pipeline immediately processes raw frames into relative movement coordinate velocities, then **discards the raw RGB frame buffers instantly**.</p>
+                    </div>
+                    <div class="visual-card" style="border-color: rgba(166, 227, 161, 0.2);">
+                        <h3 class="card-title" style="color:var(--color-success);"><i data-lucide="shield" style="width:16px; display:inline-block; margin-right:4px;"></i> The GDPR & EU AI Act Shield</h3>
+                        <p class="card-desc">By completely blocking absolute facial dimensions, skin tones, and demographic identifiers from entering the database, MCIF stands as a fully compliant, low-risk tool for international enterprise hiring.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 6: DATASET CALIBRATION REQUIREMENTS -->
+        <div class="slide" id="slide-6">
+            <h2 class="slide-title"><i data-lucide="database"></i> Modality Verification & Datasets</h2>
+            <p class="slide-subtitle">The Pathway to High-Accuracy Vocational Placement</p>
+            
+            <div class="slide-content" style="font-size: 1.05rem;">
+                <p style="margin-bottom: 1rem;">Our local sandbox prototype is fully operational (validated using individual test runs and LibriSpeech audio examples). However, to transition this into a reliable product, we must **calibrate and verify the modality at scale**.</p>
+                
+                <div class="cards-grid">
+                    <div class="visual-card">
+                        <h3 class="card-title">1. Weight Calibration</h3>
+                        <p class="card-desc">We need real-world datasets to establish baseline boundaries for *Tool-Concept densities* and *vocal dynamics* across different dialects.</p>
+                    </div>
+                    <div class="visual-card">
+                        <h3 class="card-title">2. Academic Access</h3>
+                        <p class="card-desc">By leveraging my **FAU Erlangen academic credentials**, we can request access to **RecruitView (2,011 videos)** and **MIT Mock Interviews** for zero-cost research testing.</p>
+                    </div>
+                    <div class="visual-card">
+                        <h3 class="card-title">3. Safe Open-Source Core</h3>
+                        <p class="card-desc">Using these datasets, we will train and validate our filters on a purely academic basis before deploying the code commercially for Kovon.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 7: ENTERPRISE ROADMAP -->
+        <div class="slide" id="slide-7">
+            <h2 class="slide-title"><i data-lucide="map"></i> The Prototyping Roadmap</h2>
+            <p class="slide-subtitle">Phased Pipeline Scaling for Kovon's Operations</p>
+            
+            <div class="cards-grid">
+                <div class="visual-card">
+                    <h3 class="card-title" style="color:var(--color-primary);">Month 1: Calibration</h3>
+                    <p class="card-desc">Acquire and run the pipeline on the RecruitView academic dataset. Tune the safety indexing weights and bilingual translation mapping.</p>
+                </div>
+                <div class="visual-card">
+                    <h3 class="card-title" style="color:var(--color-success);">Month 2: Shared Service</h3>
+                    <p class="card-desc">Deploy the prototype inside a local FastAPI Docker container. Build a lightweight UI dashboard for internal Kovon stakeholders to test.</p>
+                </div>
+                <div class="visual-card">
+                    <h3 class="card-title" style="color:var(--color-warning);">Month 3: Vector Query</h3>
+                    <p class="card-desc">Integrate a vector database (like Qdrant) to enable semantic matching. Query: *"Find welders who demonstrated MIG tool literacy and safety conformity."*</p>
+                </div>
+            </div>
+            
+            <div style="text-align:center; margin-top:2rem; font-family:var(--font-title); font-size:1.3rem; font-weight:600; color:#ffffff;">
+                Let's Build the Future of Global Placement Together.
+            </div>
+        </div>
+
+        <!-- SLIDE 8: THE CASE STUDY PORTFOLIO (SAMPANNA PAHI) -->
+        <div class="slide" id="slide-8">
+            <h2 class="slide-title"><i data-lucide="user-check"></i> Case Study Profile: Sampanna Pahi</h2>
+            <p class="slide-subtitle">Computational Materials Scientist | Physics-guided ML & Multiscale Modeling</p>
+            
+            <div class="cards-grid" style="grid-template-columns: 1.1fr 1fr 1fr; gap: 1.25rem; margin-top: 0.5rem; align-items: start;">
+                <!-- Column 1: CV Base Layer -->
+                <div class="visual-card" style="padding: 1rem; display: flex; flex-direction: column; gap: 0.75rem; background: rgba(255,255,255,0.01);">
+                    <h3 style="font-family: var(--font-title); font-size: 0.95rem; color: #ffffff; border-bottom: 1px solid var(--border-glass); padding-bottom: 0.25rem; display:flex; align-items:center; gap:0.35rem; margin-bottom: 0.25rem;"><i data-lucide="database" style="color:var(--color-primary); width:14px;"></i> CV Base Layer</h3>
+                    <div>
+                        <strong style="font-size:0.8rem; color:#ffffff;">PhD Research (FAU Erlangen)</strong>
+                        <div style="font-size: 0.75rem; color: var(--color-text-muted);">Reactive MD & physics-guided ML polymer simulations.</div>
+                    </div>
+                    <div>
+                        <strong style="font-size:0.8rem; color:#ffffff;">Software Pipelines</strong>
+                        <div style="font-size: 0.75rem; color: var(--color-text-muted);">FixReact.py (MD reaction gates) & Chembreak.py (€50k Konwihr grant).</div>
+                    </div>
+                    <div>
+                        <strong style="font-size:0.8rem; color:#ffffff;">Peer-Reviewed publications</strong>
+                        <div style="font-size: 0.75rem; color: var(--color-text-muted);">Published in *J. Phys. Chem. B* (2023) and *J Mater Sci* (2019).</div>
+                    </div>
+                    <div>
+                        <strong style="font-size:0.8rem; color:#ffffff;">Initiatives & Awards</strong>
+                        <div style="font-size: 0.75rem; color: var(--color-text-muted);">AWS DeepRacer Champion | BloodConnect Odisha NGO Founder.</div>
+                    </div>
+                </div>
+
+                <!-- Column 2: Live Telemetry -->
+                <div class="visual-card" style="padding: 1rem; display: flex; flex-direction: column; gap: 0.75rem; background: rgba(255,255,255,0.01); border-color: rgba(137, 180, 250, 0.25);">
+                    <h3 style="font-family: var(--font-title); font-size: 0.95rem; color: #ffffff; border-bottom: 1px solid var(--border-glass); padding-bottom: 0.25rem; display:flex; align-items:center; gap:0.35rem; margin-bottom: 0.25rem;"><i data-lucide="activity" style="color:var(--color-primary); width:14px;"></i> Live Telemetry</h3>
+                    
+                    <div style="background:rgba(255,255,255,0.02); border-radius:6px; padding:0.4rem 0.6rem; display:flex; justify-content:space-between; align-items:center;">
+                        <span style="font-size:0.75rem; color:var(--color-text-muted);">Speaking Pacing:</span>
+                        <strong style="font-size:0.8rem; color:var(--color-primary);">142.3 WPM</strong>
+                    </div>
+
+                    <div style="background:rgba(255,255,255,0.02); border-radius:6px; padding:0.4rem 0.6rem; display:flex; justify-content:space-between; align-items:center;">
+                        <span style="font-size:0.75rem; color:var(--color-text-muted);">Pitch Variance:</span>
+                        <strong style="font-size:0.8rem; color:var(--color-warning);">185.74 Hz</strong>
+                    </div>
+
+                    <div style="background:rgba(255,255,255,0.02); border-radius:6px; padding:0.4rem 0.6rem; display:flex; justify-content:space-between; align-items:center;">
+                        <span style="font-size:0.75rem; color:var(--color-text-muted);">Structured Pause:</span>
+                        <strong style="font-size:0.8rem; color:var(--color-warning);">24.41%</strong>
+                    </div>
+
+                    <div style="background:rgba(255,255,255,0.02); border-radius:6px; padding:0.4rem 0.6rem; display:flex; justify-content:space-between; align-items:center;">
+                        <span style="font-size:0.75rem; color:var(--color-text-muted);">Gaze Stability:</span>
+                        <strong style="font-size:0.8rem; color:var(--color-success);">94.2% Focus</strong>
+                    </div>
+                    
+                    <div style="font-size:0.7rem; color:var(--color-text-muted); line-height:1.3; margin-top:0.15rem;">
+                        <i data-lucide="info" style="width:10px; display:inline-block; vertical-align:middle; margin-right:2px; color:var(--color-primary);"></i> High F0 variance & paused segments indicate focus on HPC workflows.
+                    </div>
+                </div>
+
+                <!-- Column 3: Articulation Matrix -->
+                <div class="visual-card" style="padding: 1rem; display: flex; flex-direction: column; gap: 0.65rem; background: rgba(255,255,255,0.01); border-color: rgba(166, 227, 161, 0.25);">
+                    <h3 style="font-family: var(--font-title); font-size: 0.95rem; color: #ffffff; border-bottom: 1px solid var(--border-glass); padding-bottom: 0.25rem; display:flex; align-items:center; gap:0.35rem; margin-bottom: 0.25rem;"><i data-lucide="shield-check" style="color:var(--color-success); width:14px;"></i> Articulation Matrix</h3>
+                    
+                    <div>
+                        <div style="display:flex; justify-content:space-between; font-size:0.75rem; margin-bottom:0.15rem;">
+                            <span style="color:#ffffff; font-weight:600;">Python Automation</span>
+                            <span style="color:var(--color-success); font-weight:600; font-size:0.7rem;">VERIFIED (60%)</span>
+                        </div>
+                        <div style="width:100%; height:4px; background:rgba(255,255,255,0.05); border-radius:2px;">
+                            <div style="width:60%; height:100%; background:var(--color-primary); border-radius:2px;"></div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div style="display:flex; justify-content:space-between; font-size:0.75rem; margin-bottom:0.15rem;">
+                            <span style="color:#ffffff; font-weight:600;">Molecular Dynamics</span>
+                            <span style="color:var(--color-success); font-weight:600; font-size:0.7rem;">VERIFIED (43%)</span>
+                        </div>
+                        <div style="width:100%; height:4px; background:rgba(255,255,255,0.05); border-radius:2px;">
+                            <div style="width:43%; height:100%; background:var(--color-primary); border-radius:2px;"></div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div style="display:flex; justify-content:space-between; font-size:0.75rem; margin-bottom:0.15rem;">
+                            <span style="color:#ffffff; font-weight:600;">High Perf. Computing</span>
+                            <span style="color:var(--color-success); font-weight:600; font-size:0.7rem;">VERIFIED (46%)</span>
+                        </div>
+                        <div style="width:100%; height:4px; background:rgba(255,255,255,0.05); border-radius:2px;">
+                            <div style="width:46%; height:100%; background:var(--color-primary); border-radius:2px;"></div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div style="display:flex; justify-content:space-between; font-size:0.75rem; margin-bottom:0.15rem;">
+                            <span style="color:var(--color-danger); font-weight:600;">Docker Containers</span>
+                            <span style="color:var(--color-danger); font-weight:600; font-size:0.7rem;">UNVERIFIED</span>
+                        </div>
+                        <div style="width:100%; height:4px; background:rgba(255,255,255,0.05); border-radius:2px;">
+                            <div style="width:0%; height:100%; background:var(--color-danger); border-radius:2px;"></div>
+                        </div>
+                    </div>
+                    
+                    <div style="background:rgba(243,139,168,0.05); border:1px dashed rgba(243,139,168,0.2); border-radius:6px; padding:0.3rem; font-size:0.65rem; color:var(--color-danger); text-align:center; margin-top:0.15rem;">
+                        Docker claims flagged for human-in-the-loop audit.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- HUD Footer & Navigation Controls -->
+    <div class="footer-hud">
+        <div style="display:flex; align-items:center; gap:0.5rem;">
+            <div class="progressbar"><div class="progress-fill" id=" HUD-progress"></div></div>
+            <span id="hud-page-indicator">Slide 1 of 7</span>
+        </div>
+        
+        <div class="controls">
+            <button class="control-btn" onclick="navigateSlide(-1)"><i data-lucide="arrow-left"></i> Back</button>
+            <button class="control-btn" onclick="navigateSlide(1)">Next <i data-lucide="arrow-right"></i></button>
+        </div>
+    </div>
+
+    <!-- Navigation logic -->
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        let currentSlide = 1;
+        const totalSlides = 8;
+
+        function navigateSlide(direction) {
+            // Calculate target slide index
+            let targetSlide = currentSlide + direction;
+            if (targetSlide < 1 || targetSlide > totalSlides) return;
+
+            // Remove active and past classes from current slide
+            const currentElement = document.getElementById(`slide-${currentSlide}`);
+            currentElement.classList.remove('active');
+            if (direction > 0) {
+                currentElement.classList.add('past');
+            } else {
+                currentElement.classList.remove('past');
+            }
+
+            // Update indices
+            currentSlide = targetSlide;
+
+            // Activate new slide
+            const targetElement = document.getElementById(`slide-${currentSlide}`);
+            targetElement.classList.remove('past');
+            targetElement.classList.add('active');
+
+            // Update hud elements
+            document.getElementById('hud-page-indicator').textContent = `Slide ${currentSlide} of ${totalSlides}`;
+            
+            // Update HUD progress bar
+            const percent = (currentSlide / totalSlides) * 100;
+            document.getElementById(' HUD-progress').style.width = `${percent}%`;
+        }
+
+        // Support keyboard navigation (left/right arrows)
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'ArrowRight') {
+                navigateSlide(1);
+            } else if (event.key === 'ArrowLeft') {
+                navigateSlide(-1);
+            }
+        });
+
+        // 3. Multiscale PES Slide Interactive Script
+        let activePresPesLayer = 'cv';
+        let presStackMode = 'isolate'; // 'isolate' or 'explode'
+
+        function selectPresPesLayer(layer) {
+            activePresPesLayer = layer;
+            const scene = document.getElementById('pres-isometric-scene');
+            
+            // Remove active classes
+            document.querySelectorAll('.pres-scene .pres-layer').forEach(l => {
+                l.classList.remove('active');
+            });
+
+            // Set active
+            const activeEl = document.querySelector(`.pres-scene .pres-layer-${layer}`);
+            activeEl.classList.add('active');
+
+            if (presStackMode === 'isolate') {
+                scene.className = 'pres-scene isolate-mode';
+            } else {
+                scene.className = 'pres-scene explode-mode';
+            }
+
+            // Hide/Show details
+            document.getElementById('pres-details-cv').style.display = layer === 'cv' ? 'block' : 'none';
+            document.getElementById('pres-details-audio').style.display = layer === 'audio' ? 'block' : 'none';
+            document.getElementById('pres-details-video').style.display = layer === 'video' ? 'block' : 'none';
+
+            // Formula
+            const mathEl = document.getElementById('pres-pes-math');
+            if (layer === 'cv') {
+                mathEl.innerHTML = '\\( H(\\vec{r}, t) = V_{CV}(\\vec{r}) + \\varnothing \\)';
+            } else if (layer === 'audio') {
+                mathEl.innerHTML = '\\( H(\\vec{r}, t) = V_{CV}(\\vec{r}) + H_{Audio}(t) \\)';
+            } else if (layer === 'video') {
+                mathEl.innerHTML = '\\( H(\\vec{r}, t) = V_{CV}(\\vec{r}) + H_{Audio}(t) + \\Delta V_{Video}(\\vec{r}, t) \\)';
+            }
+
+            if (window.MathJax) {
+                MathJax.typesetPromise();
+            }
+        }
+
+        function togglePresStackMode(mode) {
+            presStackMode = mode;
+            
+            document.querySelectorAll('.pres-landscape-container .stack-btn').forEach(btn => btn.classList.remove('active'));
+            document.getElementById(`btn-pres-${mode}`).classList.add('active');
+
+            const scene = document.getElementById('pres-isometric-scene');
+            if (mode === 'explode') {
+                scene.className = 'pres-scene explode-mode';
+                document.querySelectorAll('.pres-scene .pres-layer').forEach(l => l.classList.remove('active'));
+            } else {
+                selectPresPesLayer(activePresPesLayer);
+            }
+        }
+
+        // Initialize active layer for presentation slide
+        document.addEventListener('DOMContentLoaded', () => {
+            selectPresPesLayer('cv');
+        });
+    </script>
+</body>
+</html>

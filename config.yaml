@@ -1,0 +1,50 @@
+# MCIF Configuration Blueprint
+# Swap between local open-source models (Topology A) and enterprise APIs (Topology B)
+
+pipeline:
+  output_dir: "./output"
+  cache_dir: "./.mcif_cache"
+  enable_caching: true
+
+cv:
+  parser_type: "local"            # options: [local]
+  extraction_mode: "rule_based"   # options: [rule_based, llm_assisted]
+
+audio:
+  transcription:
+    provider: "local"             # options: [local, api]
+    local:
+      model_size: "base"          # options: [tiny, base, small, medium, large-v3]
+      compute_type: "float32"     # options: [int8, float16, float32]
+      device: "cpu"               # options: [cpu, cuda]
+    api:
+      model: "whisper-1"
+  prosody:
+    frame_length_ms: 25
+    hop_length_ms: 10
+    pitch_tracker: "pyin"         # options: [yin, pyin]
+
+video:
+  extraction:
+    provider: "local"             # options: [local]
+    mediapipe:
+      max_num_faces: 1
+      refine_landmarks: true
+      min_detection_confidence: 0.5
+      min_tracking_confidence: 0.5
+    downsample:
+      target_fps: 15
+      target_width: 1280
+      target_height: 720
+
+fusion:
+  temporal_alignment:
+    window_step_ms: 500
+    overlap_ratio: 0.0
+  semantic_analysis:
+    provider: "local"             # options: [local, api]
+    local:
+      ollama_endpoint: "http://localhost:11434"
+      model_name: "llama3"
+    api:
+      model_name: "gemini-1.5-flash"

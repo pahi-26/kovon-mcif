@@ -1,0 +1,180 @@
+{
+  "candidate_id": "DR_ALEX_KOVON",
+  "analysis_metadata": {
+    "timestamp": "2026-05-26T11:28:30.836137Z",
+    "pipeline_version": "0.1.0",
+    "duration_seconds": 1.17
+  },
+  "static_profile": {
+    "declared_skills": [
+      {
+        "skill_name": "Python",
+        "ontology_uri": "https://competency.esco.ec.europa.eu/skill/python",
+        "years_of_experience": 2.0
+      },
+      {
+        "skill_name": "Kubernetes",
+        "ontology_uri": "https://competency.esco.ec.europa.eu/skill/kubernetes",
+        "years_of_experience": 2.0
+      },
+      {
+        "skill_name": "Docker",
+        "ontology_uri": "https://competency.esco.ec.europa.eu/skill/docker",
+        "years_of_experience": 2.0
+      },
+      {
+        "skill_name": "PyTorch",
+        "ontology_uri": "https://competency.esco.ec.europa.eu/skill/pytorch",
+        "years_of_experience": 2.0
+      },
+      {
+        "skill_name": "Molecular Dynamics",
+        "ontology_uri": "https://kovon.ai/ontology/molecular-dynamics",
+        "years_of_experience": 2.5
+      },
+      {
+        "skill_name": "High Performance Computing",
+        "ontology_uri": "https://kovon.ai/ontology/hpc",
+        "years_of_experience": 2.5
+      },
+      {
+        "skill_name": "Workflow Orchestration",
+        "ontology_uri": "https://kovon.ai/ontology/workflow-orchestration",
+        "years_of_experience": 2.5
+      },
+      {
+        "skill_name": "Git",
+        "ontology_uri": "https://competency.esco.ec.europa.eu/skill/git",
+        "years_of_experience": 1.5
+      },
+      {
+        "skill_name": "Scientific Computing",
+        "ontology_uri": "https://kovon.ai/ontology/scientific-computing",
+        "years_of_experience": 1.5
+      }
+    ],
+    "career_topology": {
+      "total_tenure_months": 94,
+      "number_of_roles": 2,
+      "mean_role_duration_months": 47.0,
+      "role_transitions": [
+        {
+          "from_title": "Lead Infrastructure Architect",
+          "to_title": "Senior Computational Physicist",
+          "duration_months": 42
+        }
+      ]
+    },
+    "accomplishment_metric_density": 0.0692
+  },
+  "communicative_descriptors": {
+    "verbal_pacing": {
+      "mean_words_per_minute": 102.0,
+      "pacing_variance": 79.22,
+      "articulation_rate": 124.9
+    },
+    "vocal_dynamics": {
+      "f0_std_dev_hz": 22.45,
+      "pause_frequency_per_minute": 4.5,
+      "unfilled_pause_ratio": 0.125
+    },
+    "kinesic_dynamics": {
+      "postural_shifts": 1,
+      "gesture_energy_index": 0.0184,
+      "gaze_stability_ratio": 0.942
+    }
+  },
+  "semantic_profiles": [
+    {
+      "topic": "Computational Materials Physics",
+      "duration_spent": 7.1,
+      "technical_density_index": 0.4,
+      "structural_coherence_score": 0.85,
+      "key_articulated_concepts": [
+        "computational",
+        "materials physics"
+      ]
+    },
+    {
+      "topic": "HPC Workflow Orchestration",
+      "duration_spent": 10.2,
+      "technical_density_index": 0.67,
+      "structural_coherence_score": 0.9,
+      "key_articulated_concepts": [
+        "hpc",
+        "workflow",
+        "orchestration",
+        "kubernetes"
+      ]
+    },
+    {
+      "topic": "Reactive Molecular Dynamics",
+      "duration_spent": 7.1,
+      "technical_density_index": 0.8,
+      "structural_coherence_score": 0.95,
+      "key_articulated_concepts": [
+        "potential fields",
+        "descriptors",
+        "validate",
+        "speedup"
+      ]
+    }
+  ],
+  "static_dynamic_correlation": {
+    "credential_articulation_alignment": [
+      {
+        "skill_name": "Python",
+        "dynamic_articulation_confidence": 0.6,
+        "semantic_density_score": 1.96
+      },
+      {
+        "skill_name": "Kubernetes",
+        "dynamic_articulation_confidence": 0.6,
+        "semantic_density_score": 1.96
+      },
+      {
+        "skill_name": "Docker",
+        "dynamic_articulation_confidence": 0.0,
+        "semantic_density_score": 0.0
+      },
+      {
+        "skill_name": "PyTorch",
+        "dynamic_articulation_confidence": 0.0,
+        "semantic_density_score": 0.0
+      },
+      {
+        "skill_name": "Molecular Dynamics",
+        "dynamic_articulation_confidence": 0.62,
+        "semantic_density_score": 1.96
+      },
+      {
+        "skill_name": "High Performance Computing",
+        "dynamic_articulation_confidence": 0.62,
+        "semantic_density_score": 1.96
+      },
+      {
+        "skill_name": "Workflow Orchestration",
+        "dynamic_articulation_confidence": 1.0,
+        "semantic_density_score": 5.88
+      },
+      {
+        "skill_name": "Git",
+        "dynamic_articulation_confidence": 0.0,
+        "semantic_density_score": 0.0
+      },
+      {
+        "skill_name": "Scientific Computing",
+        "dynamic_articulation_confidence": 0.96,
+        "semantic_density_score": 5.88
+      }
+    ],
+    "cognitive_load_anomalies_detected": 0
+  },
+  "behavioral_context": {
+    "adaptability_markers": [
+      "Structured outcome-oriented articulation",
+      "Clear cause-and-effect timelines"
+    ],
+    "structural_narrative_style": "STAR_Method"
+  }
+}

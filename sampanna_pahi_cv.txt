@@ -1,0 +1,69 @@
+Sampanna Pahi
+Computational Materials Scientist | Physics-guided ML & Multiscale modelling
++4917658387346 ● Erlangen, Germany ● sampanna.pahi@fau.de
+
+Computational materials scientist with expertise in physics-guided machine learning, reactive molecular dynamics, and QM/MM workflows. Experienced in building automated simulation pipelines and decision-relevant models that translate atomistic simulations into scalable, industry-oriented insights.
+
+EDUCATION
+PhD in Theoretical Physics | 2022- Ongoing
+Friedrich-Alexander-Universität Erlangen-Nürnberg
+
+Masters in Material Physics | 2022 | Grade:1.7
+Friedrich-Alexander-Universität Erlangen-Nürnberg
+Focus: Condensed Matter Physics, Computational Modelling, Quantum many-body system, Numerical Methods, Crystal Defects, Structural Analysis Methods
+
+Bachelors in physics (Hons) | 2018 | Grade: 2.1
+University of Delhi, India
+Focus: Advanced Quantum Physics, Advanced Mathematics, Material Science, Physical Chemistry
+
+PUBLICATIONS
+Mittal, S., Pahi, S. & Singh, K.C. Size effect of nano-scale powders on the microstructure and electrical properties of Ba0.85Ca0.15Zr0.1Ti0.9O3 ceramics. J Mater Sci: Mater Electron 30, 15493–15503 (2019).
+Livragi, M., Pahi, S., Wick. C., Smith A., Smith D. Block chemistry for accurate modeling of epoxy resins J. Phys. Chem. B 2023, 127, 35, 7648–7662
+
+RESEARCH EXPERIENCE
+PhD Researcher – Computational Materials & Reactive Modeling
+Institute of Theoretical Physics, FAU | 2022 – Present
+• Designed a physics-guided ML framework to predict reaction barriers directly from reactant-state geometry, enabling energy-filtered reaction selection in reactive MD simulations.
+• Built an automated QM/MM → ML → MD pipeline to replace expensive transition-state scans with descriptor-based inference, improving scalability across large reaction datasets.
+• Developed modular Python APIs integrating LAMMPS and Gaussian workflows, enabling reproducible and automated reaction screening on HPC systems.
+• Created chemically interpretable descriptors capturing hydrogen bonding, polarization, and local confinement effects to improve ML generalization beyond gas-phase models.
+• Implemented automated TS guess generation, IRC validation, and state classification to remove manual intervention in reaction-pathway analysis.
+• Developed loop-based structural descriptors to link polymer network topology with fracture behavior and mechanical response.
+
+Selected Projects:
+Reaction-Gated Reactive MD Framework: FixReact.py (Under development)
+• Prevent non-physical reactions in reactive force fields by integrating ML-predicted energy barriers as a decision filter during MD evolution.
+Automated QM/MM Barrier Extraction Pipeline: QMMM_Extractor.py (Completed)
+• End-to-end workflow automating TS scans, state validation, and data aggregation for large-scale reaction analysis.
+Chembreak.py
+• Built a Python pipeline to detect and filter chemically meaningful bond-breaking events from reactive MD, enabling automated QM/MM barrier analysis; authored the Konwihr grant proposal for this work, securing €50k in competitive funding.
+
+Master Thesis: Investigation of Mechanical Bond scission in Epoxy resins
+2021- 2022: Institute of Theoretical Physics, FAU | Grade 1.0
+
+Bachelor Thesis: Dielectric Properties and Impedance Spectroscopy of BCZYT Ceramics
+2018: Electro-Ceramic Lab, University of Delhi, India | Grade 1.0
+
+WORK EXPERIENCE
+Student Research Assistant: Modelling Fracture Mechanics of Polymers
+2021: Institute of Theoretical Physics, FAU
+Research Assistant for Postdoctoral Project: Quantum-to-Continuum Model of Thermoset Fracture project.
+
+Working Student
+2019- 2022: Siemens Healthineers CS&IT Team
+Acted as interface between software developers and product managers for internal IT solutions, Supported DevOps workflows in Azure DevOps and built PowerBI dashboards for business analytics teams.
+
+Research Associate
+2018-2019: Electro-Ceramic Lab, University of Delhi, India
+Research Associate at Prof. K Chandiramani’s lab
+
+EXTRACURRICULAR ACTIVITIES
+1st position holder in AWS DeepRacer (Siemens Healthineers): Built reinforcement machine learning model to train autonomous driving.
+Founded BloodConnect Odisha: An NGO to cater blood shortage by increasing voluntary blood donation (Served over 6000 stakeholders in a 2-year span)
+
+SKILLS
+Programming & Automation: Python (advanced), Bash, API design
+Simulation: LAMMPS, Gaussian, CP2K, GROMACS
+Machine Learning: feature engineering, regression, physics-guided ML
+Workflow & Tools: HPC workflows, Linux, Azure DevOps, PowerBI
+Languages: English (fluent), German (conversational)

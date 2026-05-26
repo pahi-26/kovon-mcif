@@ -1,0 +1,1652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MCIF Portfolio: Sampanna Pahi</title>
+    
+    <!-- Premium Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons via CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- MathJax for rendering materials science formula notations -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <style>
+        /* =========================================================================
+           1. Core Design System & CSS Variables (Vanilla CSS)
+           ========================================================================= */
+        :root {
+            --bg-base: #0f0f16;
+            --bg-surface: rgba(30, 30, 46, 0.4);
+            --bg-surface-solid: #1e1e2e;
+            --border-glass: rgba(255, 255, 255, 0.08);
+            --border-glow: rgba(137, 180, 250, 0.25);
+            
+            /* Curated HSL Color Palette */
+            --color-primary: #89b4fa;       /* Electric Violet / Soft Blue */
+            --color-primary-rgb: 137, 180, 250;
+            --color-success: #a6e3a1;       /* Emerald Green */
+            --color-success-rgb: 166, 227, 161;
+            --color-warning: #f9e2af;       /* Soft Yellow */
+            --color-danger: #f38ba8;        /* Soft Coral Red */
+            --color-text: #cdd6f4;          /* Soft White */
+            --color-text-muted: #a6adc8;    /* Muted Blue-Grey */
+            
+            --font-title: 'Outfit', sans-serif;
+            --font-body: 'Inter', sans-serif;
+            
+            --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Reset & Base Styles */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-base);
+            color: var(--color-text);
+            font-family: var(--font-body);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 2rem;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(137, 180, 250, 0.05) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(166, 227, 161, 0.03) 0%, transparent 40%);
+        }
+
+        /* Glassmorphism Panel Utility */
+        .glass-panel {
+            background: var(--bg-surface);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--border-glass);
+            border-radius: 16px;
+            padding: 1.5rem;
+            transition: var(--transition-smooth);
+        }
+
+        .glass-panel:hover {
+            border-color: rgba(137, 180, 250, 0.15);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+        }
+
+        /* =========================================================================
+           2. Layout Structure
+           ========================================================================= */
+        .dashboard-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        /* Header block */
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1.5rem;
+            border-bottom: 1px solid var(--border-glass);
+            padding-bottom: 2rem;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .avatar-container {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--color-primary), #cba6f7);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--bg-base);
+            font-size: 2rem;
+            font-family: var(--font-title);
+            font-weight: 800;
+            box-shadow: 0 0 20px 0 rgba(137, 180, 250, 0.3);
+        }
+
+        .candidate-title h1 {
+            font-family: var(--font-title);
+            font-size: 2.2rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            background: linear-gradient(to right, #ffffff, #a6adc8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .candidate-title p {
+            color: var(--color-primary);
+            font-weight: 500;
+            font-size: 1.1rem;
+        }
+
+        .header-meta {
+            text-align: right;
+        }
+
+        .meta-tag {
+            display: inline-block;
+            background: rgba(137, 180, 250, 0.1);
+            color: var(--color-primary);
+            border: 1px solid rgba(137, 180, 250, 0.2);
+            padding: 0.3rem 0.8rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-top: 0.5rem;
+        }
+
+        /* 3-Column Grid */
+        .main-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        @media (max-width: 1100px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        h2.section-title {
+            font-family: var(--font-title);
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            color: #ffffff;
+        }
+
+        h2.section-title i {
+            color: var(--color-primary);
+        }
+
+        /* =========================================================================
+           3. Telemetry Panel (Gauges)
+           ========================================================================= */
+        .telemetry-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+        }
+
+        .gauge-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .gauge-info h3 {
+            font-size: 0.9rem;
+            color: var(--color-text-muted);
+            margin-bottom: 0.25rem;
+            font-weight: 500;
+        }
+
+        .gauge-value {
+            font-family: var(--font-title);
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .gauge-visual {
+            width: 60px;
+            height: 60px;
+            position: relative;
+        }
+
+        .circular-chart {
+            display: block;
+            margin: 10px auto;
+            max-width: 100%;
+            max-height: 100%;
+        }
+
+        .circle-bg {
+            fill: none;
+            stroke: rgba(255, 255, 255, 0.05);
+            stroke-width: 3.8;
+        }
+
+        .circle {
+            fill: none;
+            stroke-width: 3.8;
+            stroke-linecap: round;
+            transition: stroke-dasharray 0.3s ease;
+        }
+
+        .circle.primary { stroke: var(--color-primary); }
+        .circle.success { stroke: var(--color-success); }
+        .circle.warning { stroke: var(--color-warning); }
+
+        /* =========================================================================
+           4. Career Topology Timeline
+           ========================================================================= */
+        .timeline-container {
+            position: relative;
+            padding-left: 1.5rem;
+            margin-left: 0.5rem;
+            border-left: 2px solid var(--border-glass);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 1.5rem;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: calc(-1.5rem - 6px);
+            top: 6px;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--bg-base);
+            border: 2px solid var(--color-primary);
+        }
+
+        .timeline-item.active::before {
+            background: var(--color-primary);
+            box-shadow: 0 0 10px 0 var(--color-primary);
+        }
+
+        .timeline-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.25rem;
+        }
+
+        .timeline-role {
+            font-weight: 600;
+            color: #ffffff;
+            font-size: 0.95rem;
+        }
+
+        .timeline-duration {
+            font-size: 0.8rem;
+            color: var(--color-primary);
+            font-weight: 500;
+        }
+
+        .timeline-desc {
+            font-size: 0.85rem;
+            color: var(--color-text-muted);
+        }
+
+        /* =========================================================================
+           5. Articulation Matrix (Interactivity)
+           ========================================================================= */
+        .skill-matrix {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .matrix-row {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 1rem;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+
+        .matrix-row:hover, .matrix-row.selected {
+            background: rgba(137, 180, 250, 0.05);
+            border-color: rgba(137, 180, 250, 0.2);
+        }
+
+        .matrix-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .matrix-skill {
+            font-weight: 600;
+            color: #ffffff;
+        }
+
+        .matrix-status {
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+        }
+
+        .matrix-status.verified {
+            background: rgba(166, 227, 161, 0.1);
+            color: var(--color-success);
+            border: 1px solid rgba(166, 227, 161, 0.2);
+        }
+
+        .matrix-status.unverified {
+            background: rgba(243, 139, 168, 0.1);
+            color: var(--color-danger);
+            border: 1px solid rgba(243, 139, 168, 0.2);
+        }
+
+        .matrix-progress-bar {
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .matrix-progress {
+            height: 100%;
+            background: linear-gradient(to right, var(--color-primary), var(--color-success));
+            border-radius: 10px;
+            transition: width 0.5s ease;
+        }
+
+        /* Detail Modal Block */
+        .matrix-detail-card {
+            margin-top: 1rem;
+            background: rgba(137, 180, 250, 0.03);
+            border: 1px dashed rgba(137, 180, 250, 0.2);
+            border-radius: 12px;
+            padding: 1rem;
+            font-size: 0.85rem;
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* =========================================================================
+           6. Playback Simulator (Fuses Timeline with Telemetry)
+           ========================================================================= */
+        .playback-card {
+            grid-column: span 3;
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 2rem;
+        }
+
+        @media (max-width: 1100px) {
+            .playback-card {
+                grid-column: span 1;
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .playback-left {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .video-box-mock {
+            aspect-ratio: 16/9;
+            background: #11111b;
+            border-radius: 12px;
+            border: 1px solid var(--border-glass);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .mock-pulse-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--color-danger);
+            position: absolute;
+            top: 1.5rem;
+            left: 1.5rem;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 1; box-shadow: 0 0 0 0 rgba(243, 139, 168, 0.4); }
+            70% { transform: scale(1.5); opacity: 0.5; box-shadow: 0 0 0 8px rgba(243, 139, 168, 0); }
+            100% { transform: scale(1); opacity: 1; box-shadow: 0 0 0 0 rgba(243, 139, 168, 0); }
+        }
+
+        .mock-play-overlay {
+            cursor: pointer;
+            width: 70px;
+            height: 70px;
+            background: rgba(137, 180, 250, 0.1);
+            border: 1px solid rgba(137, 180, 250, 0.4);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition-smooth);
+            z-index: 10;
+        }
+
+        .mock-play-overlay:hover {
+            background: rgba(137, 180, 250, 0.25);
+            transform: scale(1.05);
+        }
+
+        .mock-play-overlay i {
+            color: #ffffff;
+            font-size: 2rem;
+            margin-left: 4px;
+        }
+
+        /* Live transcription visualizer */
+        .live-transcript-box {
+            background: rgba(255, 255, 255, 0.01);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            border-radius: 12px;
+            padding: 1.25rem;
+            height: 180px;
+            overflow-y: auto;
+            font-size: 0.95rem;
+            position: relative;
+        }
+
+        .transcribed-word {
+            display: inline-block;
+            margin-right: 5px;
+            color: rgba(255, 255, 255, 0.3);
+            transition: var(--transition-smooth);
+        }
+
+        .transcribed-word.active {
+            color: var(--color-primary);
+            font-weight: 500;
+            text-shadow: 0 0 10px rgba(137, 180, 250, 0.3);
+        }
+
+        /* =========================================================================
+           7. Alert / Explanatory blocks
+           ========================================================================= */
+        .anomaly-card {
+            background: rgba(243, 139, 168, 0.03);
+            border: 1px solid rgba(243, 139, 168, 0.15);
+            border-radius: 12px;
+            padding: 1.25rem;
+            margin-top: 1rem;
+        }
+
+        .anomaly-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            color: var(--color-danger);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .anomaly-body {
+            font-size: 0.85rem;
+            color: var(--color-text-muted);
+            line-height: 1.5;
+        }
+
+        /* JSON Export area */
+        .json-export-card {
+            grid-column: span 3;
+        }
+
+        @media (max-width: 1100px) {
+            .json-export-card {
+                grid-column: span 1;
+            }
+        }
+
+        .json-box {
+            background: #11111b;
+            border: 1px solid var(--border-glass);
+            border-radius: 12px;
+            padding: 1.25rem;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.85rem;
+            color: var(--color-success);
+            max-height: 300px;
+            overflow-y: auto;
+            white-space: pre-wrap;
+        }
+
+        /* =========================================================================
+           8. Multiscale Potential Energy Surface (PES) Landscape
+           ========================================================================= */
+        .landscape-card {
+            margin-top: 1rem;
+            position: relative;
+            overflow: visible;
+        }
+
+        .landscape-3d-container {
+            width: 100%;
+            height: 380px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            background: radial-gradient(circle at 50% 50%, rgba(20, 20, 30, 0.8), rgba(10, 10, 15, 0.95));
+            border-radius: 16px;
+            border: 1px solid var(--border-glass);
+            overflow: hidden;
+        }
+
+        .isometric-scene {
+            position: relative;
+            width: 300px;
+            height: 300px;
+            transform: rotateX(60deg) rotateZ(-45deg);
+            transform-style: preserve-3d;
+            transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        /* 3D Floating Layers */
+        .layer {
+            position: absolute;
+            width: 250px;
+            height: 250px;
+            left: 25px;
+            top: 25px;
+            transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.4s ease, filter 0.4s ease;
+            transform-style: preserve-3d;
+            cursor: pointer;
+        }
+
+        .layer-svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+            filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.4));
+        }
+
+        /* Default Heights */
+        .layer-cv {
+            transform: translateZ(0px);
+            z-index: 10;
+        }
+        .layer-audio {
+            transform: translateZ(80px);
+            z-index: 20;
+        }
+        .layer-video {
+            transform: translateZ(160px);
+            z-index: 30;
+        }
+
+        /* Hover on individual layers */
+        .layer:hover {
+            filter: brightness(1.25) contrast(1.1);
+        }
+
+        /* Layer isolated state */
+        .isometric-scene.isolate-mode .layer {
+            opacity: 0.15;
+            filter: grayscale(0.8) blur(1px);
+        }
+        
+        .isometric-scene.isolate-mode .layer.active {
+            opacity: 1 !important;
+            filter: none !important;
+            transform: translateZ(90px) scale(1.05) !important;
+        }
+
+        /* Explode heights */
+        .isometric-scene.explode-mode .layer-cv {
+            transform: translateZ(-30px);
+        }
+        .isometric-scene.explode-mode .layer-audio {
+            transform: translateZ(90px);
+        }
+        .isometric-scene.explode-mode .layer-video {
+            transform: translateZ(210px);
+        }
+
+        /* Floating label badges on layers */
+        .layer-title-badge {
+            position: absolute;
+            left: -10px;
+            top: -10px;
+            background: rgba(15, 15, 22, 0.9);
+            border: 1px solid var(--border-glass);
+            border-radius: 4px;
+            padding: 0.2rem 0.5rem;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: #ffffff;
+            transform: rotateZ(45deg) rotateX(-60deg) scale(1);
+            transform-origin: left bottom;
+            white-space: nowrap;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+            pointer-events: none;
+            transition: var(--transition-smooth);
+        }
+
+        .layer-cv .layer-title-badge { border-left: 3px solid var(--color-primary); }
+        .layer-audio .layer-title-badge { border-left: 3px solid var(--color-warning); }
+        .layer-video .layer-title-badge { border-left: 3px solid var(--color-success); }
+
+        /* Floating control buttons inside 3D landscape */
+        .stack-controls {
+            position: absolute;
+            bottom: 1rem;
+            right: 1rem;
+            display: flex;
+            gap: 0.5rem;
+            z-index: 100;
+        }
+
+        .stack-btn {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-glass);
+            color: var(--color-text-muted);
+            padding: 0.35rem 0.75rem;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+
+        .stack-btn:hover, .stack-btn.active {
+            background: rgba(137, 180, 250, 0.15);
+            border-color: rgba(137, 180, 250, 0.4);
+            color: #ffffff;
+        }
+
+        /* Mapping Details Styling */
+        .pes-details-box {
+            background: rgba(255,255,255,0.015);
+            border: 1px solid var(--border-glass);
+            border-radius: 12px;
+            padding: 1.25rem;
+            min-height: 220px;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .pes-badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: #ffffff;
+        }
+
+        .cv-badge { background: rgba(137, 180, 250, 0.15); border: 1px solid var(--color-primary); }
+        .audio-badge { background: rgba(249, 226, 175, 0.15); border: 1px solid var(--color-warning); }
+        .video-badge { background: rgba(166, 227, 161, 0.15); border: 1px solid var(--color-success); }
+
+        .pes-metric-row {
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px dashed rgba(255,255,255,0.05);
+            padding: 0.4rem 0;
+            font-size: 0.85rem;
+        }
+
+        .pes-m-label { color: var(--color-text-muted); }
+        .pes-m-val { color: #ffffff; font-weight: 600; }
+
+        /* CV Node pulsing rings */
+        @keyframes ring-pulse {
+            0% { transform: scale(0.5); opacity: 1; }
+            100% { transform: scale(2.2); opacity: 0; }
+        }
+
+        .pulsing-ring {
+            transform-origin: center;
+            animation: ring-pulse 2s infinite ease-out;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="dashboard-container">
+        
+        <!-- ==========================================
+             HEADER BLOCK
+             ========================================== -->
+        <header>
+            <div class="header-left">
+                <div class="avatar-container">SP</div>
+                <div class="candidate-title">
+                    <h1>Sampanna Pahi</h1>
+                    <p>Computational Materials Scientist | Physics-guided ML & Multiscale modelling</p>
+                </div>
+            </div>
+            <div class="header-meta">
+                <p style="font-size: 0.85rem; color: var(--color-text-muted);">Candidate ID: <span style="color: #ffffff; font-weight: 600;">SAMPANNA_PAHI</span></p>
+                <span class="meta-tag"><i data-lucide="check-circle" style="width:12px; display:inline-block; vertical-align:middle; margin-right:4px;"></i> COP Validated</span>
+            </div>
+        </header>
+
+        <!-- ==========================================
+             MAIN GRID (3 COLUMNS)
+             ========================================== -->
+        <div class="main-grid">
+            
+            <!-- COLUMN 1: DYNAMIC TELEMETRY FLIGHT PANEL -->
+            <div class="glass-panel">
+                <h2 class="section-title"><i data-lucide="activity"></i> Dynamic Telemetry</h2>
+                
+                <div class="telemetry-grid">
+                    
+                    <!-- Gauge 1: Verbal Pacing -->
+                    <div class="gauge-card">
+                        <div class="gauge-info">
+                            <h3>Verbal Pacing</h3>
+                            <div class="gauge-value" id="gauge-wpm-val">142.3 <span style="font-size: 0.8rem; color: var(--color-text-muted);">WPM</span></div>
+                        </div>
+                        <div class="gauge-visual">
+                            <svg viewBox="0 0 36 36" class="circular-chart">
+                                <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                                <path class="circle primary" id="gauge-wpm" stroke-dasharray="85, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- Gauge 2: Vocal Dynamics -->
+                    <div class="gauge-card">
+                        <div class="gauge-info">
+                            <h3>Pitch Contours</h3>
+                            <div class="gauge-value" id="gauge-pitch-val">185.7 <span style="font-size: 0.8rem; color: var(--color-text-muted);">Hz</span></div>
+                        </div>
+                        <div class="gauge-visual">
+                            <svg viewBox="0 0 36 36" class="circular-chart">
+                                <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                                <path class="circle warning" id="gauge-pitch" stroke-dasharray="68, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- Gauge 3: Kinesic Stability -->
+                    <div class="gauge-card">
+                        <div class="gauge-info">
+                            <h3>Gaze Stability</h3>
+                            <div class="gauge-value" id="gauge-gaze-val">94.2 <span style="font-size: 0.8rem; color: var(--color-text-muted);">%</span></div>
+                        </div>
+                        <div class="gauge-visual">
+                            <svg viewBox="0 0 36 36" class="circular-chart">
+                                <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                                <path class="circle success" id="gauge-gaze" stroke-dasharray="94, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                            </svg>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Narrative Behavioral style -->
+                <div class="glass-panel" style="margin-top: 1.5rem; padding: 1rem; border-color: rgba(255,255,255,0.03);">
+                    <h3 style="font-size: 0.95rem; color: #ffffff; margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem;"><i data-lucide="brain" style="width:14px; color: var(--color-primary);"></i> Cognitive Profile</h3>
+                    <p style="font-size: 0.85rem; color: var(--color-text-muted);"><strong style="color:#ffffff;">Narrative Model:</strong> Problem-Oriented</p>
+                    <p style="font-size: 0.85rem; color: var(--color-text-muted); margin-top: 0.25rem;"><strong style="color:#ffffff;">Primary Style:</strong> Focused on computational failure modes and structural bottlenecks.</p>
+                </div>
+            </div>
+
+            <!-- COLUMN 2: GROUND STATE CREDENTIALS TIMELINE -->
+            <div class="glass-panel">
+                <h2 class="section-title"><i data-lucide="git-commit"></i> Credentials Graph</h2>
+                
+                <div style="background: rgba(255,255,255,0.02); border-radius:12px; padding:0.75rem; margin-bottom: 1.25rem; display:flex; justify-content:space-around; text-align:center;">
+                    <div>
+                        <div style="font-size:0.8rem; color: var(--color-text-muted);">Total Tenure</div>
+                        <div style="font-family: var(--font-title); font-size:1.2rem; font-weight:700; color:#ffffff;">223 <span style="font-size:0.75rem; font-weight:400; color:var(--color-primary);">Mo.</span></div>
+                    </div>
+                    <div style="border-left: 1px solid var(--border-glass);"></div>
+                    <div>
+                        <div style="font-size:0.8rem; color: var(--color-text-muted);">Roles</div>
+                        <div style="font-family: var(--font-title); font-size:1.2rem; font-weight:700; color:#ffffff;">5 <span style="font-size:0.75rem; font-weight:400; color:var(--color-primary);">Nodes</span></div>
+                    </div>
+                    <div style="border-left: 1px solid var(--border-glass);"></div>
+                    <div>
+                        <div style="font-size:0.8rem; color: var(--color-text-muted);">Metric Density</div>
+                        <div style="font-family: var(--font-title); font-size:1.2rem; font-weight:700; color:#ffffff;">5.67 <span style="font-size:0.75rem; font-weight:400; color:var(--color-primary);">%</span></div>
+                    </div>
+                </div>
+
+                <div class="timeline-container">
+                    <div class="timeline-item active">
+                        <div class="timeline-header">
+                            <span class="timeline-role">PhD Researcher</span>
+                            <span class="timeline-duration">2022 - Ongoing</span>
+                        </div>
+                        <p class="timeline-desc">Computational Materials & Reactive Modeling (FAU, Germany)</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-header">
+                            <span class="timeline-role">Master in Materials Physics</span>
+                            <span class="timeline-duration">2021 - 2022</span>
+                        </div>
+                        <p class="timeline-desc">Thermoset fractures (FAU) | Grade 1.0 (Master Thesis)</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-header">
+                            <span class="timeline-role">Working Student</span>
+                            <span class="timeline-duration">2019 - 2022</span>
+                        </div>
+                        <p class="timeline-desc">Siemens Healthineers CS&IT Team (DevOps & Analytics)</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-header">
+                            <span class="timeline-role">Research Associate</span>
+                            <span class="timeline-duration">2018 - 2019</span>
+                        </div>
+                        <p class="timeline-desc">Electro-Ceramic Lab, University of Delhi, India</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-header">
+                            <span class="timeline-role">Bachelor in Physics (Hons)</span>
+                            <span class="timeline-duration">2015 - 2018</span>
+                        </div>
+                        <p class="timeline-desc">Advanced Quantum Physics & Mathematics (Delhi University)</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- COLUMN 3: THE ARTICULATION AUDIT MATRIX -->
+            <div class="glass-panel">
+                <h2 class="section-title"><i data-lucide="check-square"></i> Articulation Audit</h2>
+                
+                <div class="skill-matrix">
+                    
+                    <!-- Row 1: Python -->
+                    <div class="matrix-row selected" onclick="toggleSkillDetail('python')">
+                        <div class="matrix-header">
+                            <span class="matrix-skill">Python Automation</span>
+                            <span class="matrix-status verified">VERIFIED (60%)</span>
+                        </div>
+                        <div class="matrix-progress-bar">
+                            <div class="matrix-progress" style="width: 60%;"></div>
+                        </div>
+                        
+                        <div class="matrix-detail-card" id="detail-python" style="display: block;">
+                            <strong style="color:var(--color-primary);">Credential Evidence:</strong> Spoke keywords <em>"Python"</em>, <em>"API"</em>, and <em>"pipelines"</em>.
+                            <br><span style="color: var(--color-text-muted);">Dynamic density index: 1.74% | CV Years: 2.5 yrs</span>
+                        </div>
+                    </div>
+
+                    <!-- Row 2: MD -->
+                    <div class="matrix-row" onclick="toggleSkillDetail('md')">
+                        <div class="matrix-header">
+                            <span class="matrix-skill">Molecular Dynamics</span>
+                            <span class="matrix-status verified">VERIFIED (43%)</span>
+                        </div>
+                        <div class="matrix-progress-bar">
+                            <div class="matrix-progress" style="width: 43%;"></div>
+                        </div>
+                        
+                        <div class="matrix-detail-card" id="detail-md">
+                            <strong style="color:var(--color-primary);">Credential Evidence:</strong> Spoke keywords <em>"molecular dynamics"</em> and <em>"reactive force-field"</em>.
+                            <br><span style="color: var(--color-text-muted);">Dynamic density index: 0.58% | CV Years: 1.5 yrs</span>
+                        </div>
+                    </div>
+
+                    <!-- Row 3: HPC -->
+                    <div class="matrix-row" onclick="toggleSkillDetail('hpc')">
+                        <div class="matrix-header">
+                            <span class="matrix-skill">High Performance Computing</span>
+                            <span class="matrix-status verified">VERIFIED (46%)</span>
+                        </div>
+                        <div class="matrix-progress-bar">
+                            <div class="matrix-progress" style="width: 46%;"></div>
+                        </div>
+                        
+                        <div class="matrix-detail-card" id="detail-hpc">
+                            <strong style="color:var(--color-primary);">Credential Evidence:</strong> Spoke keywords <em>"HPC systems"</em> and <em>"workflows"</em>.
+                            <br><span style="color: var(--color-text-muted);">Dynamic density index: 0.58% | CV Years: 2.0 yrs</span>
+                        </div>
+                    </div>
+
+                    <!-- Row 4: Docker -->
+                    <div class="matrix-row" onclick="toggleSkillDetail('docker')">
+                        <div class="matrix-header">
+                            <span class="matrix-skill">Docker Containers</span>
+                            <span class="matrix-status unverified">UNVERIFIED</span>
+                        </div>
+                        <div class="matrix-progress-bar">
+                            <div class="matrix-progress" style="width: 0%; background: var(--color-danger);"></div>
+                        </div>
+                        
+                        <div class="matrix-detail-card" id="detail-docker">
+                            <strong style="color:var(--color-danger);">System Audit Alert:</strong> Candidate did not mention Docker-related concepts during this segment. 
+                            <br><span style="color: var(--color-text-muted);">Recommended human follow-up.</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- ==========================================
+                 ROW 1.5: MULTISCALE POTENTIAL ENERGY SURFACE
+                 ========================================== -->
+            <div class="glass-panel landscape-card" style="grid-column: span 3; display: grid; grid-template-columns: 1.2fr 1fr; gap: 2rem;">
+                <div class="landscape-left">
+                    <h2 class="section-title"><i data-lucide="layers"></i> Multiscale Potential Energy Surface (PES) Landscape</h2>
+                    <p style="font-size: 0.85rem; color: var(--color-text-muted); margin-bottom: 1.5rem;">
+                        A materials-science paradigm mapping candidate assessment: CV defines the structural ground-state potential grid, audio adds energetic transitional perturbations, and video resolves ultra-fine local potential wells.
+                    </p>
+                    
+                    <div class="landscape-3d-container">
+                        <div class="isometric-scene" id="pes-isometric-scene">
+                            
+                            <!-- TOP LAYER: VIDEO (Micro-Kinesics Mesh) -->
+                            <div class="layer layer-video" onclick="selectPesLayer('video')">
+                                <div class="layer-title-badge">Video: Micro-Kinesics Mesh</div>
+                                <svg viewBox="0 0 100 100" class="layer-svg">
+                                    <defs>
+                                        <radialGradient id="video-glow" cx="50%" cy="50%" r="50%">
+                                            <stop offset="0%" stop-color="var(--color-success)" stop-opacity="0.25" />
+                                            <stop offset="100%" stop-color="var(--color-success)" stop-opacity="0" />
+                                        </radialGradient>
+                                    </defs>
+                                    <!-- Grid lines -->
+                                    <path d="M10,10 L90,10 L90,90 L10,90 Z" fill="none" stroke="rgba(166, 227, 161, 0.15)" stroke-width="0.5" />
+                                    <!-- Bounding boxes and crosshairs (high-tech target mesh) -->
+                                    <line x1="50" y1="10" x2="50" y2="90" stroke="rgba(166, 227, 161, 0.1)" stroke-width="0.5" stroke-dasharray="2,2" />
+                                    <line x1="10" y1="50" x2="90" y2="50" stroke="rgba(166, 227, 161, 0.1)" stroke-width="0.5" stroke-dasharray="2,2" />
+                                    
+                                    <!-- Video Facial Mesh / Fine nodes -->
+                                    <path d="M 50,25 Q 60,35 50,45 Q 40,35 50,25 Z" fill="url(#video-glow)" stroke="var(--color-success)" stroke-width="0.75" />
+                                    <!-- Floating facial landmark nodes -->
+                                    <circle cx="50" cy="25" r="1.5" fill="#ffffff" />
+                                    <circle cx="50" cy="45" r="1.5" fill="#ffffff" />
+                                    <circle cx="45" cy="35" r="1.2" fill="#ffffff" />
+                                    <circle cx="55" cy="35" r="1.2" fill="#ffffff" />
+                                    <circle cx="50" cy="35" r="1" fill="var(--color-success)" />
+                                    
+                                    <!-- Hand gesture optical flow nodes (fine refinement details) -->
+                                    <path d="M 25,65 Q 22,60 20,68 Q 28,75 35,65" fill="none" stroke="var(--color-success)" stroke-width="0.5" stroke-dasharray="1,1" />
+                                    <circle cx="25" cy="65" r="1" fill="var(--color-success)" />
+                                    <circle cx="20" cy="68" r="1" fill="var(--color-success)" />
+                                    <circle cx="35" cy="65" r="1" fill="var(--color-success)" />
+                                    
+                                    <!-- High-frequency contours (the curvature refinements) -->
+                                    <path d="M 75,70 C 80,72 82,65 75,60 C 68,55 70,68 75,70 Z" fill="none" stroke="var(--color-success)" stroke-width="0.5" />
+                                    <circle cx="75" cy="65" r="1" fill="var(--color-success)" />
+                                </svg>
+                            </div>
+                            
+                            <!-- MIDDLE LAYER: AUDIO (Acoustic Perturbations) -->
+                            <div class="layer layer-audio" onclick="selectPesLayer('audio')">
+                                <div class="layer-title-badge">Audio: Acoustic Perturbations</div>
+                                <svg viewBox="0 0 100 100" class="layer-svg">
+                                    <defs>
+                                        <linearGradient id="audio-wave-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                            <stop offset="0%" stop-color="var(--color-primary)" stop-opacity="0.4" />
+                                            <stop offset="100%" stop-color="#cba6f7" stop-opacity="0.1" />
+                                        </linearGradient>
+                                    </defs>
+                                    <!-- Grid lines -->
+                                    <path d="M10,10 L90,10 L90,90 L10,90 Z" fill="none" stroke="rgba(137, 180, 250, 0.1)" stroke-width="0.5" />
+                                    
+                                    <!-- Dynamic speech waves perturbing the landscape -->
+                                    <path d="M 15,50 Q 30,20 45,50 T 75,50 T 85,50" fill="none" stroke="var(--color-primary)" stroke-width="1.5" />
+                                    <path d="M 15,55 Q 30,30 45,55 T 75,55 T 85,55" fill="none" stroke="rgba(203, 166, 247, 0.5)" stroke-width="1" />
+                                    
+                                    <!-- Contour wave lines overlay representing vocal envelope curvature -->
+                                    <path d="M 30,35 C 40,30 45,45 50,55" fill="none" stroke="var(--color-warning)" stroke-width="0.75" stroke-dasharray="2,1" />
+                                    
+                                    <!-- Glowing nodes on wave extrema -->
+                                    <circle cx="34" cy="32" r="2" fill="var(--color-primary)" />
+                                    <circle cx="62" cy="64" r="2" fill="#cba6f7" />
+                                </svg>
+                            </div>
+                            
+                            <!-- BOTTOM LAYER: CV (Static Ground-State Lattice) -->
+                            <div class="layer layer-cv" onclick="selectPesLayer('cv')">
+                                <div class="layer-title-badge">CV: Ground-State Lattice</div>
+                                <svg viewBox="0 0 100 100" class="layer-svg">
+                                    <defs>
+                                        <linearGradient id="cv-grid-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                            <stop offset="0%" stop-color="rgba(30, 30, 46, 0.8)" />
+                                            <stop offset="100%" stop-color="rgba(17, 17, 27, 0.95)" />
+                                        </linearGradient>
+                                    </defs>
+                                    <!-- Solid Block Face -->
+                                    <rect x="0" y="0" width="100" height="100" rx="8" fill="url(#cv-grid-grad)" stroke="rgba(255,255,255,0.08)" stroke-width="1" />
+                                    
+                                    <!-- Grid Lattice lines representing materials science crystal structure -->
+                                    <path d="M 0,20 L 100,20 M 0,40 L 100,40 M 0,60 L 100,60 M 0,80 L 100,80" fill="none" stroke="rgba(255, 255, 255, 0.05)" stroke-width="0.5" />
+                                    <path d="M 20,0 L 20,100 M 40,0 L 40,100 M 60,0 L 60,100 M 80,0 L 80,100" fill="none" stroke="rgba(255, 255, 255, 0.05)" stroke-width="0.5" />
+                                    
+                                    <!-- Concentric contour curves mapping Potential Energy Surface topography -->
+                                    <circle cx="50" cy="50" r="40" fill="none" stroke="rgba(137, 180, 250, 0.08)" stroke-width="1" />
+                                    <circle cx="50" cy="50" r="28" fill="none" stroke="rgba(137, 180, 250, 0.12)" stroke-width="1.25" />
+                                    <circle cx="50" cy="50" r="16" fill="none" stroke="rgba(137, 180, 250, 0.18)" stroke-width="1.5" />
+                                    
+                                    <!-- Core credential energy minima nodes -->
+                                    <g class="cv-node" transform="translate(50,50)">
+                                        <circle cx="0" cy="0" r="4" fill="var(--color-primary)" />
+                                        <circle cx="0" cy="0" r="8" fill="none" stroke="var(--color-primary)" stroke-width="0.5" class="pulsing-ring" />
+                                    </g>
+                                    <g class="cv-node" transform="translate(20,30)">
+                                        <circle cx="0" cy="0" r="3" fill="#cba6f7" />
+                                    </g>
+                                    <g class="cv-node" transform="translate(80,70)">
+                                        <circle cx="0" cy="0" r="3" fill="#cba6f7" />
+                                    </g>
+                                    <g class="cv-node" transform="translate(30,75)">
+                                        <circle cx="0" cy="0" r="3" fill="#cba6f7" />
+                                    </g>
+                                    
+                                    <!-- Topology Connections (atomic bonds) -->
+                                    <line x1="20" y1="30" x2="50" y2="50" stroke="rgba(137, 180, 250, 0.2)" stroke-width="0.75" />
+                                    <line x1="80" y1="70" x2="50" y2="50" stroke="rgba(137, 180, 250, 0.2)" stroke-width="0.75" />
+                                    <line x1="30" y1="75" x2="50" y2="50" stroke="rgba(137, 180, 250, 0.2)" stroke-width="0.75" />
+                                </svg>
+                            </div>
+                            
+                        </div>
+                        
+                        <!-- Floating interactive prompt -->
+                        <div class="stack-controls">
+                            <button class="stack-btn active" id="btn-stack-isolate" onclick="toggleStackMode('isolate')">Isolate Mode</button>
+                            <button class="stack-btn" id="btn-stack-explode" onclick="toggleStackMode('explode')">Explode Mode</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="landscape-right" style="display: flex; flex-direction: column; justify-content: space-between;">
+                    <div>
+                        <h2 class="section-title"><i data-lucide="info"></i> Physical Parameter Mappings</h2>
+                        <p style="font-size: 0.85rem; color: var(--color-text-muted); margin-bottom: 1.25rem;">
+                            Select a layer in the 3D visualizer to isolate its physical refinement role in compiling the candidate's Potential Energy Surface (PES) topology.
+                        </p>
+                        
+                        <!-- MAPPING DETAILS (Injected or toggled by active layer) -->
+                        <div class="pes-details-box" id="pes-details-cv">
+                            <div class="pes-badge cv-badge">Layer 1: Static Ground State Lattice (\( V_0(\vec{r}) \))</div>
+                            <div class="pes-metric-row">
+                                <span class="pes-m-label">Lattice Topology:</span>
+                                <span class="pes-m-val">5 Major Nodes (DU &rarr; FAU)</span>
+                            </div>
+                            <div class="pes-metric-row">
+                                <span class="pes-m-label">Total Tenure Mass:</span>
+                                <span class="pes-m-val">223 Months Active</span>
+                            </div>
+                            <div class="pes-metric-row">
+                                <span class="pes-m-label">Energy Minima Density:</span>
+                                <span class="pes-m-val">5.67% Metric Density</span>
+                            </div>
+                            <p class="pes-description" style="margin-top:0.75rem; font-size:0.85rem; color: var(--color-text-muted);">
+                                Acts as the structural **Potential Ground-State Lattice** of the materials metaphor. It defines the macroscopic energy minimum boundary — showing where the candidate has established core skills and academic/industry tenure foundations. It operates at a coarse-grained level, defining the broad contour valleys.
+                            </p>
+                        </div>
+
+                        <div class="pes-details-box" id="pes-details-audio" style="display:none;">
+                            <div class="pes-badge audio-badge">Layer 2: Acoustic Perturbations (\( H_{acoustic}(t) \))</div>
+                            <div class="pes-metric-row">
+                                <span class="pes-m-label">Verbal Flux Rate:</span>
+                                <span class="pes-m-val">142.3 Words / Minute</span>
+                            </div>
+                            <div class="pes-metric-row">
+                                <span class="pes-m-label">Prosody Variance:</span>
+                                <span class="pes-m-val">185.74 Hz (F0 Std Dev)</span>
+                            </div>
+                            <div class="pes-metric-row">
+                                <span class="pes-m-label">Cognitive Pause Ratio:</span>
+                                <span class="pes-m-val">24.41% Structured Pause</span>
+                            </div>
+                            <p class="pes-description" style="margin-top:0.75rem; font-size:0.85rem; color: var(--color-text-muted);">
+                                Represents **Finite-Temperature Thermal Perturbations**. Dynamic speech variables act as dynamic vibrational modes on top of the static crystal lattice. The pacing, pitch variance, and unfilled pauses map the transitional activation energy barriers when articulating complex materials-science workloads or vocational procedures.
+                            </p>
+                        </div>
+
+                        <div class="pes-details-box" id="pes-details-video" style="display:none;">
+                            <div class="pes-badge video-badge">Layer 3: Micro-Kinesics Mesh (\( \Delta V_{video}(\vec{r}, t) \))</div>
+                            <div class="pes-metric-row">
+                                <span class="pes-m-label">Gaze Spatial Focus:</span>
+                                <span class="pes-m-val">94.2% Stability Index</span>
+                            </div>
+                            <div class="pes-metric-row">
+                                <span class="pes-m-label">Landmark Resolution:</span>
+                                <span class="pes-m-val">468 FaceMesh Landmark Points</span>
+                            </div>
+                            <div class="pes-metric-row">
+                                <span class="pes-m-label">Gesture Flux Vector:</span>
+                                <span class="pes-m-val">Visual-Object Tool Coupling Active</span>
+                            </div>
+                            <p class="pes-description" style="margin-top:0.75rem; font-size:0.85rem; color: var(--color-text-muted);">
+                                Represents **High-Frequency Wavefunction Corrections**. Facial downsampling mesh tracks non-verbal micro-kinetic configurations (head pose yaw/pitch/roll, optical flow hand motion flux) to resolve high-frequency local potential energy valleys. This guarantees that claimed skills are backed by physical mechanical articulation focus.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="pes-formula-panel" style="background: rgba(255,255,255,0.02); border: 1px solid var(--border-glass); border-radius: 12px; padding: 1rem; margin-top: 1.5rem; text-align: center;">
+                        <div style="font-size: 0.8rem; color: var(--color-primary); font-weight: 600; text-transform: uppercase; margin-bottom: 0.25rem; letter-spacing: 0.5px;">Candidate Potential Hamiltonian</div>
+                        <div style="font-family: 'Outfit', sans-serif; font-size: 1.25rem; color: #ffffff; font-weight: 700; letter-spacing: 0.5px;" id="pes-math-formula">
+                            \( H(\vec{r}, t) = V_{CV}(\vec{r}) + H_{Audio}(t) \)
+                        </div>
+                        <div style="font-size: 0.75rem; color: var(--color-text-muted); margin-top: 0.25rem;" id="pes-math-explanation">
+                            Static ground lattice coupled with time-varying vocal transitions.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ==========================================
+                 ROW 2: PLAYBACK SIMULATOR
+                 ========================================== -->
+            <div class="glass-panel playback-card">
+                
+                <div class="playback-left">
+                    <h2 class="section-title" style="margin-bottom: 0.5rem;"><i data-lucide="play-circle"></i> Multiscale Alignment Playback Simulator</h2>
+                    <p style="font-size: 0.85rem; color: var(--color-text-muted); margin-bottom: 0.5rem;">Click Play to run the real-time temporal sensor downsampler, matching speaking waveforms with visual coordinates.</p>
+                    
+                    <div class="video-box-mock">
+                        <div class="mock-pulse-dot" id="playback-pulse" style="display: none;"></div>
+                        
+                        <!-- Visual Waveform Simulator -->
+                        <div style="width:80%; height:80px; display:flex; align-items:center; gap:3px; position:absolute; bottom:1.5rem; justify-content:center;">
+                            <div class="wave-bar" style="width:4px; height:20px; background:var(--color-primary); border-radius:10px; transition: height 0.15s ease;"></div>
+                            <div class="wave-bar" style="width:4px; height:45px; background:var(--color-primary); border-radius:10px; transition: height 0.15s ease;"></div>
+                            <div class="wave-bar" style="width:4px; height:15px; background:var(--color-primary); border-radius:10px; transition: height 0.15s ease;"></div>
+                            <div class="wave-bar" style="width:4px; height:60px; background:var(--color-primary); border-radius:10px; transition: height 0.15s ease;"></div>
+                            <div class="wave-bar" style="width:4px; height:35px; background:var(--color-primary); border-radius:10px; transition: height 0.15s ease;"></div>
+                            <div class="wave-bar" style="width:4px; height:80px; background:var(--color-primary); border-radius:10px; transition: height 0.15s ease;"></div>
+                            <div class="wave-bar" style="width:4px; height:50px; background:var(--color-primary); border-radius:10px; transition: height 0.15s ease;"></div>
+                            <div class="wave-bar" style="width:4px; height:70px; background:var(--color-primary); border-radius:10px; transition: height 0.15s ease;"></div>
+                            <div class="wave-bar" style="width:4px; height:25px; background:var(--color-primary); border-radius:10px; transition: height 0.15s ease;"></div>
+                            <div class="wave-bar" style="width:4px; height:40px; background:var(--color-primary); border-radius:10px; transition: height 0.15s ease;"></div>
+                        </div>
+
+                        <div class="mock-play-overlay" id="play-button" onclick="startSimulator()">
+                            <i data-lucide="play" id="play-icon"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="playback-right" style="display:flex; flex-direction:column; gap:1rem;">
+                    <h2 class="section-title" style="margin-bottom: 0.5rem;"><i data-lucide="message-square"></i> Live STT Segmenter</h2>
+                    <div class="live-transcript-box" id="transcript-container">
+                        <!-- Words will be injected here dynamically -->
+                    </div>
+                    
+                    <div class="anomaly-card" id="anomaly-box" style="display: none;">
+                        <div class="anomaly-header">
+                            <i data-lucide="alert-triangle"></i> Cognitive Load Anomaly Flagged
+                        </div>
+                        <div class="anomaly-body">
+                            Speaker demonstrated high pitch contour variance (185.74 Hz) combined with structured pauses (24.41%) specifically when discussing <strong>HPC systems</strong> and <strong>FixReact.py</strong>. This is an indicator of deep intellectual focus.
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- ==========================================
+                 ROW 2.5: FULL DETAILED PROFESSIONAL PORTFOLIO
+                 ========================================== -->
+            <div class="glass-panel" style="grid-column: span 3; display: grid; grid-template-columns: 1fr 2.5fr; gap: 2.5rem; margin-top: 1rem; align-items: start;">
+                
+                <!-- Left Sidebar (Metadata, Skills, Publications, Extracurriculars) -->
+                <div style="display: flex; flex-direction: column; gap: 1.75rem; border-right: 1px solid var(--border-glass); padding-right: 2rem;">
+                    
+                    <!-- Contact Information -->
+                    <div>
+                        <h3 style="font-family: var(--font-title); font-size: 1.1rem; color: #ffffff; margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.5rem;"><i data-lucide="user" style="color: var(--color-primary); width: 16px;"></i> Contact Info</h3>
+                        <p style="font-size: 0.85rem; color: var(--color-text-muted);"><i data-lucide="mail" style="width: 12px; display: inline-block; vertical-align: middle; margin-right: 4px;"></i> sampanna.pahi@fau.de</p>
+                        <p style="font-size: 0.85rem; color: var(--color-text-muted); margin-top: 0.25rem;"><i data-lucide="phone" style="width: 12px; display: inline-block; vertical-align: middle; margin-right: 4px;"></i> +49 176 58387346</p>
+                        <p style="font-size: 0.85rem; color: var(--color-text-muted); margin-top: 0.25rem;"><i data-lucide="map-pin" style="width: 12px; display: inline-block; vertical-align: middle; margin-right: 4px;"></i> Erlangen, Germany</p>
+                    </div>
+
+                    <!-- Skills Categorization -->
+                    <div>
+                        <h3 style="font-family: var(--font-title); font-size: 1.1rem; color: #ffffff; margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.5rem;"><i data-lucide="award" style="color: var(--color-success); width: 16px;"></i> Technical Arsenal</h3>
+                        <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+                            <div>
+                                <div style="font-size: 0.75rem; color: var(--color-text-muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 0.25rem;">Programming & APIs</div>
+                                <div style="display: flex; flex-wrap: wrap; gap: 0.35rem;">
+                                    <span style="font-size: 0.7rem; background: rgba(137, 180, 250, 0.1); border: 1px solid rgba(137, 180, 250, 0.2); color: var(--color-primary); padding: 0.15rem 0.4rem; border-radius: 4px; font-weight: 500;">Python (Advanced)</span>
+                                    <span style="font-size: 0.7rem; background: rgba(137, 180, 250, 0.1); border: 1px solid rgba(137, 180, 250, 0.2); color: var(--color-primary); padding: 0.15rem 0.4rem; border-radius: 4px; font-weight: 500;">Bash scripting</span>
+                                    <span style="font-size: 0.7rem; background: rgba(137, 180, 250, 0.1); border: 1px solid rgba(137, 180, 250, 0.2); color: var(--color-primary); padding: 0.15rem 0.4rem; border-radius: 4px; font-weight: 500;">API Design</span>
+                                </div>
+                            </div>
+                            <div>
+                                <div style="font-size: 0.75rem; color: var(--color-text-muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 0.25rem;">Simulation Engines</div>
+                                <div style="display: flex; flex-wrap: wrap; gap: 0.35rem;">
+                                    <span style="font-size: 0.7rem; background: rgba(166, 227, 161, 0.1); border: 1px solid rgba(166, 227, 161, 0.2); color: var(--color-success); padding: 0.15rem 0.4rem; border-radius: 4px; font-weight: 500;">LAMMPS</span>
+                                    <span style="font-size: 0.7rem; background: rgba(166, 227, 161, 0.1); border: 1px solid rgba(166, 227, 161, 0.2); color: var(--color-success); padding: 0.15rem 0.4rem; border-radius: 4px; font-weight: 500;">Gaussian</span>
+                                    <span style="font-size: 0.7rem; background: rgba(166, 227, 161, 0.1); border: 1px solid rgba(166, 227, 161, 0.2); color: var(--color-success); padding: 0.15rem 0.4rem; border-radius: 4px; font-weight: 500;">CP2K</span>
+                                    <span style="font-size: 0.7rem; background: rgba(166, 227, 161, 0.1); border: 1px solid rgba(166, 227, 161, 0.2); color: var(--color-success); padding: 0.15rem 0.4rem; border-radius: 4px; font-weight: 500;">GROMACS</span>
+                                </div>
+                            </div>
+                            <div>
+                                <div style="font-size: 0.75rem; color: var(--color-text-muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 0.25rem;">Machine Learning</div>
+                                <div style="display: flex; flex-wrap: wrap; gap: 0.35rem;">
+                                    <span style="font-size: 0.7rem; background: rgba(249, 226, 175, 0.1); border: 1px solid rgba(249, 226, 175, 0.2); color: var(--color-warning); padding: 0.15rem 0.4rem; border-radius: 4px; font-weight: 500;">Physics-Guided ML</span>
+                                    <span style="font-size: 0.7rem; background: rgba(249, 226, 175, 0.1); border: 1px solid rgba(249, 226, 175, 0.2); color: var(--color-warning); padding: 0.15rem 0.4rem; border-radius: 4px; font-weight: 500;">Feature Engineering</span>
+                                    <span style="font-size: 0.7rem; background: rgba(249, 226, 175, 0.1); border: 1px solid rgba(249, 226, 175, 0.2); color: var(--color-warning); padding: 0.15rem 0.4rem; border-radius: 4px; font-weight: 500;">Regression Models</span>
+                                </div>
+                            </div>
+                            <div>
+                                <div style="font-size: 0.75rem; color: var(--color-text-muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 0.25rem;">HPC & Workflow</div>
+                                <div style="display: flex; flex-wrap: wrap; gap: 0.35rem;">
+                                    <span style="font-size: 0.7rem; background: rgba(203, 166, 247, 0.1); border: 1px solid rgba(203, 166, 247, 0.2); color: #cba6f7; padding: 0.15rem 0.4rem; border-radius: 4px; font-weight: 500;">HPC Scheduling</span>
+                                    <span style="font-size: 0.7rem; background: rgba(203, 166, 247, 0.1); border: 1px solid rgba(203, 166, 247, 0.2); color: #cba6f7; padding: 0.15rem 0.4rem; border-radius: 4px; font-weight: 500;">Azure DevOps</span>
+                                    <span style="font-size: 0.7rem; background: rgba(203, 166, 247, 0.1); border: 1px solid rgba(203, 166, 247, 0.2); color: #cba6f7; padding: 0.15rem 0.4rem; border-radius: 4px; font-weight: 500;">PowerBI Analytics</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Peer-Reviewed Publications -->
+                    <div>
+                        <h3 style="font-family: var(--font-title); font-size: 1.1rem; color: #ffffff; margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.5rem;"><i data-lucide="book-open" style="color: var(--color-primary); width: 16px;"></i> Publications</h3>
+                        <div style="display: flex; flex-direction: column; gap: 0.75rem; font-size: 0.8rem; color: var(--color-text-muted); line-height: 1.4;">
+                            <div style="border-left: 2px solid var(--color-primary); padding-left: 0.5rem;">
+                                <strong style="color: #ffffff;">Ba0.85Ca0.15Zr0.1Ti0.9O3 ceramics size effects</strong>
+                                <br>Mittal, S., Pahi, S. & Singh, K.C. <br><em style="font-size:0.75rem; color:var(--color-primary);">J Mater Sci: Mater Electron (2019)</em>
+                            </div>
+                            <div style="border-left: 2px solid var(--color-primary); padding-left: 0.5rem;">
+                                <strong style="color: #ffffff;">Block chemistry for epoxy modeling</strong>
+                                <br>Livragi, M., Pahi, S., Wick. C., et al. <br><em style="font-size:0.75rem; color:var(--color-primary);">J. Phys. Chem. B (2023)</em>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Extracurriculars / Initiatives -->
+                    <div>
+                        <h3 style="font-family: var(--font-title); font-size: 1.1rem; color: #ffffff; margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.5rem;"><i data-lucide="heart-handshake" style="color: var(--color-danger); width: 16px;"></i> Initiatives</h3>
+                        <div style="display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.8rem;">
+                            <div style="background: rgba(255,255,255,0.02); border: 1px solid var(--border-glass); border-radius: 8px; padding: 0.5rem; display: flex; align-items: center; gap: 0.5rem;">
+                                <i data-lucide="trophy" style="color: var(--color-warning); width: 16px; flex-shrink:0;"></i>
+                                <div>
+                                    <strong style="color: #ffffff; font-size: 0.75rem;">AWS DeepRacer Champion</strong>
+                                    <div style="font-size: 0.7rem; color: var(--color-text-muted);">1st Place (Siemens Healthineers RL Autonomous model)</div>
+                                </div>
+                            </div>
+                            <div style="background: rgba(255,255,255,0.02); border: 1px solid var(--border-glass); border-radius: 8px; padding: 0.5rem; display: flex; align-items: center; gap: 0.5rem;">
+                                <i data-lucide="droplet" style="color: var(--color-danger); width: 16px; flex-shrink:0;"></i>
+                                <div>
+                                    <strong style="color: #ffffff; font-size: 0.75rem;">BloodConnect Odisha Founder</strong>
+                                    <div style="font-size: 0.7rem; color: var(--color-text-muted);">NGO solving blood shortages (Served 6000+ stakeholders)</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Right Main Column (Professional Summary, Research Experience, Select Projects) -->
+                <div>
+                    <h2 class="section-title" style="margin-bottom: 1rem;"><i data-lucide="briefcase"></i> Complete CV & Academic Portfolio</h2>
+                    
+                    <!-- Executive Abstract -->
+                    <div style="background: rgba(137, 180, 250, 0.03); border: 1px solid rgba(137, 180, 250, 0.1); border-radius: 12px; padding: 1rem; margin-bottom: 1.5rem; font-size: 0.9rem; color: var(--color-text); line-height: 1.5;">
+                        <strong>Professional Summary:</strong> Computational materials scientist with expertise in physics-guided machine learning, reactive molecular dynamics, and QM/MM workflows. Experienced in building automated simulation pipelines and decision-relevant models that translate atomistic simulations into scalable, industry-oriented insights.
+                    </div>
+
+                    <!-- Highlighted Projects Section -->
+                    <div style="margin-bottom: 1.75rem;">
+                        <h3 style="font-family: var(--font-title); font-size: 1.15rem; color: #ffffff; margin-bottom: 0.75rem; border-bottom: 1px solid var(--border-glass); padding-bottom: 0.25rem;">Key Theoretical Products</h3>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                            
+                            <div style="background: rgba(255,255,255,0.015); border: 1px solid var(--border-glass); border-radius: 10px; padding: 0.85rem;">
+                                <strong style="color: var(--color-primary); font-size: 0.9rem; display: flex; align-items: center; gap: 0.35rem;"><i data-lucide="settings" style="width:14px;"></i> FixReact.py</strong>
+                                <div style="font-size:0.75rem; color: var(--color-text-muted); margin: 0.25rem 0;">In-Development</div>
+                                <p style="font-size:0.8rem; color: var(--color-text-muted); line-height: 1.4;">
+                                    A reaction-gated reactive MD framework preventing non-physical reactions in force fields by integrating ML predicted energy barriers as a decision gate filter during MD evolution.
+                                </p>
+                            </div>
+
+                            <div style="background: rgba(255,255,255,0.015); border: 1px solid var(--border-glass); border-radius: 10px; padding: 0.85rem;">
+                                <strong style="color: var(--color-success); font-size: 0.9rem; display: flex; align-items: center; gap: 0.35rem;"><i data-lucide="terminal" style="width:14px;"></i> Chembreak.py</strong>
+                                <div style="font-size:0.75rem; color: var(--color-text-muted); margin: 0.25rem 0;">Completed & Funded</div>
+                                <p style="font-size:0.8rem; color: var(--color-text-muted); line-height: 1.4;">
+                                    A Python pipeline detecting chemically meaningful bond-breaking events in MD. Authored the Konwihr grant proposal, securing €50k in competitive research funding.
+                                </p>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- Research & Work Experience Timeline -->
+                    <div>
+                        <h3 style="font-family: var(--font-title); font-size: 1.15rem; color: #ffffff; margin-bottom: 1rem; border-bottom: 1px solid var(--border-glass); padding-bottom: 0.25rem;">Academic & Research Positions</h3>
+                        
+                        <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+                            
+                            <!-- PhD researcher -->
+                            <div style="position: relative; padding-left: 1.25rem; border-left: 2px solid var(--color-primary);">
+                                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 0.25rem;">
+                                    <strong style="color: #ffffff; font-size: 0.95rem;">PhD Researcher – Computational Materials & Reactive Modeling</strong>
+                                    <span style="font-size: 0.8rem; color: var(--color-primary); font-weight: 500;">2022 – Present</span>
+                                </div>
+                                <div style="font-size: 0.8rem; color: var(--color-text-muted); margin-bottom: 0.5rem;">Institute of Theoretical Physics, FAU Erlangen-Nürnberg</div>
+                                <ul style="font-size: 0.8rem; color: var(--color-text-muted); padding-left: 1.25rem; line-height: 1.5; display: flex; flex-direction: column; gap: 0.25rem;">
+                                    <li>Designed a physics-guided ML framework to predict reaction barriers directly from reactant-state geometries, enabling energy-filtered reaction selection in reactive MD simulations.</li>
+                                    <li>Built an automated QM/MM &rarr; ML &rarr; MD pipeline to replace expensive transition-state scans with descriptor-based inference, improving scalability across reaction datasets.</li>
+                                    <li>Developed chemically interpretable descriptors capturing hydrogen bonding, polarization, and local confinement effects to improve ML generalization.</li>
+                                    <li>Implemented automated TS guess generation, IRC validation, and state classification to remove manual intervention in reaction-pathway analysis.</li>
+                                </ul>
+                            </div>
+
+                            <!-- Working student -->
+                            <div style="position: relative; padding-left: 1.25rem; border-left: 2px solid var(--color-success);">
+                                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 0.25rem;">
+                                    <strong style="color: #ffffff; font-size: 0.95rem;">Working Student</strong>
+                                    <span style="font-size: 0.8rem; color: var(--color-success); font-weight: 500;">2019 – 2022</span>
+                                </div>
+                                <div style="font-size: 0.8rem; color: var(--color-text-muted); margin-bottom: 0.5rem;">Siemens Healthineers CS&IT Team</div>
+                                <p style="font-size: 0.8rem; color: var(--color-text-muted); line-height: 1.4;">
+                                    Acted as interface between software developers and product managers for internal IT solutions, supported DevOps workflows in Azure DevOps, and built PowerBI dashboards for business analytics teams.
+                                </p>
+                            </div>
+
+                            <!-- Research Associate -->
+                            <div style="position: relative; padding-left: 1.25rem; border-left: 2px solid var(--color-warning);">
+                                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 0.25rem;">
+                                    <strong style="color: #ffffff; font-size: 0.95rem;">Research Associate</strong>
+                                    <span style="font-size: 0.8rem; color: var(--color-warning); font-weight: 500;">2018 – 2019</span>
+                                </div>
+                                <div style="font-size: 0.8rem; color: var(--color-text-muted); margin-bottom: 0.5rem;">Electro-Ceramic Lab, University of Delhi, India</div>
+                                <p style="font-size: 0.8rem; color: var(--color-text-muted); line-height: 1.4;">
+                                    Supported research operations under Prof. K Chandiramani, conducting dielectric property characterizations and detailed impedance spectroscopy of BCZYT Ceramics.
+                                </p>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- ==========================================
+                 ROW 3: COMPLIANT JSON-LD EXPORT
+                 ========================================== -->
+            <div class="glass-panel json-export-card">
+                <h2 class="section-title"><i data-lucide="code"></i> Compliant Candidate JSON-LD Profile Schema</h2>
+                <div class="json-box">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Sampanna Pahi",
+  "jobTitle": "Computational Materials Scientist",
+  "candidate_id": "SAMPANNA_PAHI",
+  "analysis_metadata": {
+    "pipeline_version": "0.1.0",
+    "duration_seconds": 50.10,
+    "status": "Validated"
+  },
+  "static_profile": {
+    "total_tenure_months": 223,
+    "metric_density": 0.0567,
+    "declared_skills": ["Python", "Molecular Dynamics", "High Performance Computing"]
+  },
+  "communicative_descriptors": {
+    "verbal_pacing": {
+      "mean_words_per_minute": 142.3,
+      "articulation_rate": 152.9
+    },
+    "vocal_dynamics": {
+      "f0_std_dev_hz": 185.74,
+      "unfilled_pause_ratio": 0.2441
+    }
+  }
+}</div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Interactive script -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // 1. Skill Matrix Panel toggle
+        function toggleSkillDetail(skill) {
+            // Hide all details and remove selected classes
+            document.querySelectorAll('.matrix-detail-card').forEach(card => card.style.display = 'none');
+            document.querySelectorAll('.matrix-row').forEach(row => row.classList.remove('selected'));
+            
+            // Show target
+            const targetCard = document.getElementById(`detail-${skill}`);
+            const targetRow = targetCard.parentElement;
+            targetCard.style.display = 'block';
+            targetRow.classList.add('selected');
+        }
+
+        // 2. Playback Simulator Script
+        const mockTranscript = [
+            { word: "Hello,", start: 0.1, end: 0.5 },
+            { word: "my", start: 0.5, end: 0.7 },
+            { word: "name", start: 0.7, end: 0.9 },
+            { word: "is", start: 0.9, end: 1.1 },
+            { word: "Sampanna", start: 1.1, end: 1.5 },
+            { word: "Pahi.", start: 1.5, end: 2.1 },
+            { word: "I", start: 2.5, end: 2.7 },
+            { word: "am", start: 2.7, end: 2.9 },
+            { word: "a", start: 2.9, end: 3.1 },
+            { word: "Computational", start: 3.1, end: 3.7 },
+            { word: "Materials", start: 3.7, end: 4.2 },
+            { word: "Scientist", start: 4.2, end: 4.8 },
+            { word: "working", start: 4.8, end: 5.2 },
+            { word: "on", start: 5.2, end: 5.4 },
+            { word: "physics-guided", start: 5.4, end: 6.2 },
+            { word: "machine", start: 6.2, end: 6.6 },
+            { word: "learning", start: 6.6, end: 7.1 },
+            { word: "and", start: 7.1, end: 7.3 },
+            { word: "multiscale", start: 7.3, end: 7.9 },
+            { word: "modeling.", start: 7.9, end: 8.5 },
+            { word: "I", start: 9.0, end: 9.2 },
+            { word: "designed", start: 9.2, end: 9.7 },
+            { word: "a", start: 9.7, end: 9.8 },
+            { word: "bond-breaking", start: 9.8, end: 10.5 },
+            { word: "detection", start: 10.5, end: 11.1 },
+            { word: "engine", start: 11.1, end: 11.5 },
+            { word: "called", start: 11.5, end: 11.8 },
+            { word: "Chembreak.py,", start: 11.8, end: 12.6 },
+            { word: "integrating", start: 12.6, end: 13.2 },
+            { word: "LAMMPS", start: 13.2, end: 13.8 },
+            { word: "and", start: 13.8, end: 14.0 },
+            { word: "Gaussian", start: 14.0, end: 14.6 },
+            { word: "on", start: 14.6, end: 14.8 },
+            { word: "HPC", start: 14.8, end: 15.2 },
+            { word: "systems.", start: 15.2, end: 16.0 },
+            { word: "We", start: 16.5, end: 16.7 },
+            { word: "gated", start: 16.7, end: 17.1 },
+            { word: "reactive", start: 17.1, end: 17.6 },
+            { word: "molecular", start: 17.6, end: 18.1 },
+            { word: "dynamics", start: 18.1, end: 18.6 },
+            { word: "workloads", start: 18.6, end: 19.2 },
+            { word: "using", start: 19.2, end: 19.5 },
+            { word: "FixReact.py,", start: 19.5, end: 20.3 },
+            { word: "securing", start: 20.3, end: 20.8 },
+            { word: "fifty-thousand", start: 20.8, end: 21.5 },
+            { word: "euros", start: 21.5, end: 22.0 },
+            { word: "in", 22.0, end: 22.2 },
+            { word: "competitive", 22.2, end: 22.8 },
+            { word: "research", 22.8, end: 23.2 },
+            { word: "funding.", 23.2, end: 24.0 }
+        ];
+
+        // Populate Transcript container
+        const transcriptContainer = document.getElementById('transcript-container');
+        mockTranscript.forEach((t, idx) => {
+            const span = document.createElement('span');
+            span.className = 'transcribed-word';
+            span.id = `word-${idx}`;
+            span.textContent = t.word;
+            transcriptContainer.appendChild(span);
+        });
+
+        let simulatorInterval = null;
+        let isSimulating = false;
+        let currentSec = 0.0;
+
+        function startSimulator() {
+            const playButton = document.getElementById('play-button');
+            const playIcon = document.getElementById('play-icon');
+            const pulseDot = document.getElementById('playback-pulse');
+            const anomalyBox = document.getElementById('anomaly-box');
+
+            if (isSimulating) {
+                // Pause
+                clearInterval(simulatorInterval);
+                playIcon.setAttribute('data-lucide', 'play');
+                lucide.createIcons();
+                pulseDot.style.display = 'none';
+                isSimulating = false;
+                return;
+            }
+
+            // Play
+            isSimulating = true;
+            playIcon.setAttribute('data-lucide', 'pause');
+            lucide.createIcons();
+            pulseDot.style.display = 'block';
+            currentSec = 0.0;
+
+            const waveBars = document.querySelectorAll('.wave-bar');
+
+            simulatorInterval = setInterval(() => {
+                currentSec += 0.1;
+                if (currentSec > 24.5) {
+                    // Loop back
+                    currentSec = 0.0;
+                }
+
+                // Update Waveforms dynamically with random heights representing sound
+                waveBars.forEach(bar => {
+                    const h = 15 + Math.floor(Math.random() * 65);
+                    bar.style.height = `${h}px`;
+                });
+
+                // Update dynamic gauges slightly to simulate real time fluctuations
+                const wpmFluctuation = 142.3 + (Math.sin(currentSec) * 15);
+                document.getElementById('gauge-wpm-val').innerHTML = `${wpmFluctuation.toFixed(1)} <span style="font-size: 0.8rem; color: var(--color-text-muted);">WPM</span>`;
+                
+                // Active transcription highlight loop
+                mockTranscript.forEach((t, idx) => {
+                    const wordSpan = document.getElementById(`word-${idx}`);
+                    if (currentSec >= t.start && currentSec <= t.end) {
+                        wordSpan.className = 'transcribed-word active';
+                        
+                        // Auto-scroll transcript container
+                        transcriptContainer.scrollTop = wordSpan.offsetTop - 50;
+
+                        // Trigger cognitive anomaly box specifically during the HPC/FixReact segment (13s to 21s)
+                        if (currentSec >= 13.0 && currentSec <= 21.0) {
+                            anomalyBox.style.display = 'block';
+                            document.getElementById('gauge-pitch-val').innerHTML = `225.4 <span style="font-size: 0.8rem; color: var(--color-text-muted);">Hz</span>`;
+                        } else {
+                            anomalyBox.style.display = 'none';
+                            document.getElementById('gauge-pitch-val').innerHTML = `185.7 <span style="font-size: 0.8rem; color: var(--color-text-muted);">Hz</span>`;
+                        }
+                    } else if (currentSec > t.end) {
+                        wordSpan.className = 'transcribed-word';
+                    }
+                });
+
+            }, 100);
+        }
+
+        // 3. Multiscale PES Interactive Layer Script
+        let activePesLayer = 'cv';
+        let stackMode = 'isolate'; // 'isolate' or 'explode'
+
+        function selectPesLayer(layer) {
+            activePesLayer = layer;
+            const scene = document.getElementById('pes-isometric-scene');
+            
+            // Remove active classes from all layers
+            document.querySelectorAll('.isometric-scene .layer').forEach(l => {
+                l.classList.remove('active');
+            });
+
+            // Set current layer active
+            const activeEl = document.querySelector(`.isometric-scene .layer-${layer}`);
+            activeEl.classList.add('active');
+
+            if (stackMode === 'isolate') {
+                scene.className = 'isometric-scene isolate-mode';
+            } else {
+                scene.className = 'isometric-scene explode-mode';
+            }
+
+            // Update details box visibility
+            document.querySelectorAll('.pes-details-box').forEach(box => {
+                box.style.display = 'none';
+            });
+            document.getElementById(`pes-details-${layer}`).style.display = 'block';
+
+            // Update Formula panel
+            const formula = document.getElementById('pes-math-formula');
+            const explanation = document.getElementById('pes-math-explanation');
+
+            if (layer === 'cv') {
+                formula.innerHTML = '\\( H(\\vec{r}, t) = V_{CV}(\\vec{r}) + \\varnothing \\)';
+                explanation.innerText = 'Static ground lattice defines macro career topological energy minima.';
+            } else if (layer === 'audio') {
+                formula.innerHTML = '\\( H(\\vec{r}, t) = V_{CV}(\\vec{r}) + H_{Audio}(t) \\)';
+                explanation.innerText = 'Speech inflection dynamics add transitional activation energy waves.';
+            } else if (layer === 'video') {
+                formula.innerHTML = '\\( H(\\vec{r}, t) = V_{CV}(\\vec{r}) + H_{Audio}(t) + \\Delta V_{Video}(\\vec{r}, t) \\)';
+                explanation.innerText = 'Ultra-fine kinetic face mesh and optical flow details resolve local micro-wells.';
+            }
+            
+            // MathJax re-render if it is present, else standard render
+            if (window.MathJax) {
+                MathJax.typesetPromise();
+            }
+        }
+
+        function toggleStackMode(mode) {
+            stackMode = mode;
+            
+            document.querySelectorAll('.stack-btn').forEach(btn => btn.classList.remove('active'));
+            document.getElementById(`btn-stack-${mode}`).classList.add('active');
+
+            const scene = document.getElementById('pes-isometric-scene');
+            if (mode === 'explode') {
+                scene.className = 'isometric-scene explode-mode';
+                // Remove individual isolation highlight, showing all layers exploded
+                document.querySelectorAll('.isometric-scene .layer').forEach(l => l.classList.remove('active'));
+            } else {
+                selectPesLayer(activePesLayer);
+            }
+        }
+
+        // Initialize active layer when document is ready
+        document.addEventListener('DOMContentLoaded', () => {
+            selectPesLayer('cv');
+        });
+    </script>
+</body>
+</html>
